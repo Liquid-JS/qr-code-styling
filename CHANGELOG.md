@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [5.7.0-5](https://github.com/Liquid-JS/qr-code-styling/compare/v5.7.0-4...v5.7.0-5) (2026-12-11)
+
+### Documentation
+
+* add context7.json for coding assistants ([b0df8cd](https://github.com/Liquid-JS/qr-code-styling/commit/b0df8cdcdbda826cc0bfd9e8cfd9da4dda263f41))
+* point to the guides on qrky.to ([3ea26f9](https://github.com/Liquid-JS/qr-code-styling/commit/3ea26f9cb75a1bc36e35e3bde3afb300916231d3))
+
 ## [5.7.0-4](https://github.com/Liquid-JS/qr-code-styling/compare/v5.7.0-3...v5.7.0-4) (2026-11-24)
 
 ### Bug Fixes
