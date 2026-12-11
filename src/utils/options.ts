@@ -292,8 +292,10 @@ export interface Options {
 export const defaultOptions: Options = {
     document: undefined as never,
     shape: ShapeType.square,
+    /* eslint-disable @typescript-eslint/no-deprecated -- kept for older extensions */
     width: undefined as never,
     height: undefined as never,
+    /* eslint-enable @typescript-eslint/no-deprecated */
     size: undefined as never,
     data: '',
     qrOptions: {

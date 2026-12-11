@@ -64,7 +64,8 @@ export default new Array<RollupOptions>(
                 formatting: 'PRETTY_PRINT',
                 compilation_level: 'WHITESPACE_ONLY'
             }),
-            terser({ mangle: false, ecma: 2024 as any, output: { beautify: true } })
+            // eslint-disable-next-line @typescript-eslint/no-deprecated -- terser still honours beautify, only its typings mark it deprecated
+            terser({ mangle: false, ecma: 2024 as any, format: { beautify: true } })
         ]
     }
 )

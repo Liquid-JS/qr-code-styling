@@ -210,8 +210,10 @@ export class QRCodeStyling {
         this.qrSVG = new QRSVG({
             ...this.options,
             ...(mask && { shape: ShapeType.square, backgroundOptions: undefined }),
+            /* eslint-disable @typescript-eslint/no-deprecated -- kept for older extensions */
             width: size,
             height: size,
+            /* eslint-enable @typescript-eslint/no-deprecated */
             size,
             mask,
             errorCorrectionPercent: ErrorCorrectionPercents[this.options.qrOptions.errorCorrectionLevel]
@@ -223,8 +225,10 @@ export class QRCodeStyling {
                 for (const plugin of this.options.plugins) {
                     await plugin.postProcess?.(this.qrSVG!.element!, {
                         ...this.options,
+                        /* eslint-disable @typescript-eslint/no-deprecated -- kept for older extensions */
                         width: size,
                         height: size,
+                        /* eslint-enable @typescript-eslint/no-deprecated */
                         size,
                         mask: appliedMask
                     }, {
@@ -234,8 +238,10 @@ export class QRCodeStyling {
                 }
             this.extension?.(this.qrSVG.element, {
                 ...this.options,
+                /* eslint-disable @typescript-eslint/no-deprecated -- kept for older extensions */
                 width: size,
                 height: size,
+                /* eslint-enable @typescript-eslint/no-deprecated */
                 size,
                 mask: appliedMask
             })
