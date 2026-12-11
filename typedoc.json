@@ -8,6 +8,10 @@
         "./src/plugins/border.ts"
     ],
     "out": "docs",
+    "navigationLinks": {
+        "Guides": "https://qrky.to/docs/qr-styling/quickstart/",
+        "Generator": "https://qrky.to/generator/"
+    },
     "sort": [
         "kind",
         "instance-first",

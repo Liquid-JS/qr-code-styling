@@ -4,11 +4,11 @@
 [![npm](https://img.shields.io/npm/dm/@liquid-js/qr-code-styling.svg)](https://www.npmjs.com/package/@liquid-js/qr-code-styling)
 [![scope](https://img.shields.io/npm/v/@liquid-js/qr-code-styling.svg)](https://www.npmjs.com/package/@liquid-js/qr-code-styling)
 
-JavaScript library for generating QR codes with customizable styling.
+JavaScript library for styled QR codes in the browser and Node.js: dot and corner shapes, colours, gradients, logos and plugins.
 
-Try it here <https://qrky.to/generator/>
+Design a code in the [QRky generator](https://qrky.to/generator/) and use its config with this library.
 
-> 🌟 Check out [qr-code-styling-cli](https://www.npmjs.com/package/@liquid-js/qr-code-styling-cli) if you're looking to automate your QR generation process
+> 🌟 Check out [QR Code Styling CLI](https://qrky.to/docs/qr-styling-cli/quickstart/) if you're looking to automate your QR generation process
 
 ## Examples
 
@@ -22,9 +22,10 @@ Try it here <https://qrky.to/generator/>
 
     npm install @liquid-js/qr-code-styling
 
-## API Documentation
+## Documentation
 
-<https://liquid-js.github.io/qr-code-styling/>
+- [QR Code Styling docs](https://qrky.to/docs/qr-styling/quickstart/): installation, customisation, logos, plugins and Node.js
+- [API reference](https://liquid-js.github.io/qr-code-styling/): every option, type and plugin
 
 ## Usage
 
