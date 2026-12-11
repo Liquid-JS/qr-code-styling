@@ -1,0 +1,14 @@
+{
+    "projectTitle": "QR Code Styling (@liquid-js/qr-code-styling)",
+    "description": "Styled QR codes in the browser and Node.js: dot and corner shapes, colours, gradients, logos and plugins for WiFi, vCard and calendar data, borders and custom shapes. Guides: https://qrky.to/docs/qr-styling/quickstart/",
+    "folders": ["src"],
+    "excludeFolders": ["src/assets"],
+    "rules": [
+        "Import named exports: import { QRCodeStyling } from '@liquid-js/qr-code-styling'; there is no default export. The same import works in the browser and on Node.js.",
+        "Install the peer dependency @liquid-js/qrcode-generator with it; on Node.js also install @xmldom/xmldom, file-type and sharp.",
+        "Set error correction in qrOptions.errorCorrectionLevel ('L' | 'M' | 'Q' | 'H', default 'Q'); use 'H' for heavy styling or large logos.",
+        "Plugins are default exports of their own entry points (border-plugin, wifi-plugin, vcard-plugin, event-plugin, font-faces-plugin, image-mask-plugin), passed as instances in the plugins option; the event plugin needs ical-generator, the vCard plugin vcards-js and vcf.",
+        "Designs made in the QRky generator (https://qrky.to/generator/link/) download as qr-config.json, whose options match QRCodeStyling's, plus CLI-only fields.",
+        "Guides and examples: https://qrky.to/docs/qr-styling/quickstart/"
+    ]
+}
