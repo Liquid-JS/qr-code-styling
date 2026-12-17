@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [5.7.0-7](https://github.com/Liquid-JS/qr-code-styling/compare/v5.7.0-6...v5.7.0-7) (2026-12-17)
+
+### Performance Improvements
+
+* scale raster downloads and canvas drawings down about 1.4 times as fast ([6971c4d](https://github.com/Liquid-JS/qr-code-styling/commit/6971c4d00056e83ab03c4fe4ce88903c82a2555b))
+
+### Features
+
+* draw a code's SVG on a canvas too, e.g. one already made ([c4859c9](https://github.com/Liquid-JS/qr-code-styling/commit/c4859c9d392ad51f9d75bc85287cb9385b2f1c71))
+* let drawOnCanvas scale with a function of your own, e.g. in a worker ([129ed44](https://github.com/Liquid-JS/qr-code-styling/commit/129ed44c24e7d9acf1862ef4b371609c9b6b7560))
+
 ## [5.7.0-6](https://github.com/Liquid-JS/qr-code-styling/compare/v5.7.0-5...v5.7.0-6) (2026-12-17)
 
 ### Documentation
