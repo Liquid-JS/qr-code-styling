@@ -11,6 +11,60 @@ export enum FileExtension {
     webp = 'webp'
 }
 
+/**
+ * Draw the code to fit within `width` × `height` pixels, keeping its proportions; it's drawn at least twice as large
+ * and scaled down (Lanczos), so edges come out clean. `x` and `y` centre it in the area.
+ */
+async function drawCode(qrCode: QRCodeStyling, width: number, height: number) {
+    const xml = await qrCode.serialize()
+    const match = xml?.match(/viewBox="([^"]+)"/i)
+    if (!xml || !match) return
+    const viewBox = match[1].split(/\s+/g).map(parseFloat)
+
+    const fit = Math.min(width / viewBox[2], height / viewBox[3])
+    const size = { width: Math.max(1, Math.round(viewBox[2] * fit)), height: Math.max(1, Math.round(viewBox[3] * fit)) }
+
+    // Ensure pixel-perfect rendering of SVG to avoid artefact, then downscale to requested size
+    const aaFactor = Math.ceil(2 * fit)
+    const [x, y, w, h] = viewBox.map(v => v * aaFactor)
+    const dx = ((x % 1) + 1) % 1
+    const dy = ((y % 1) + 1) % 1
+
+    const container = new DOMParser().parseFromString(xml, 'text/xml')
+    const svg = container.getElementsByTagName('svg')[0]
+    if (!svg) return
+    svg.setAttribute('width', w.toFixed(10))
+    svg.setAttribute('height', h.toFixed(10))
+    const source = '<?xml version="1.0" standalone="no"?>\r\n' + new XMLSerializer().serializeToString(svg)
+
+    const image = new Image()
+    await new Promise((resolve, reject) => {
+        image.onload = resolve
+        image.onerror = image.onabort = reject
+        // As text rather than base64, which can't hold characters outside Latin-1, e.g. in a border's text
+        image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(source)
+    })
+
+    let aaCanvas: HTMLCanvasElement | OffscreenCanvas
+    try {
+        aaCanvas = new OffscreenCanvas(Math.ceil(w + dx + 2), Math.ceil(h + dy + 2))
+    } catch (_) {
+        // Fallback to regular canvas element
+        aaCanvas = document.createElement('canvas')
+        aaCanvas.width = Math.ceil(w + dx + 2)
+        aaCanvas.height = Math.ceil(h + dy + 2)
+    }
+    aaCanvas.getContext('2d')?.drawImage(image, dx + 1, dy + 1, w, h)
+    return {
+        data: lanczosResize(aaCanvas, size),
+        x: Math.floor((width - size.width) / 2),
+        y: Math.floor((height - size.height) / 2)
+    }
+}
+
+/**
+ * Create a canvas of the given size and draw the code on it, as for raster downloads
+ */
 export function drawToCanvas(
     qrCode: QRCodeStyling,
     options?: RecursivePartial<CanvasOptions>
@@ -23,58 +77,8 @@ export function drawToCanvas(
     canvas.width = width
     canvas.height = height
 
-    const size = Math.min(width, height) - 2 * margin
-
-    const canvasDrawingPromise = qrCode.serialize().then((xml) => {
-        if (!xml) return
-        const viewBox = xml.match(/viewBox="([^"]+)"/i)![1].split(/\s+/g).map(parseFloat)
-
-        // Ensure pixel-perfect rendering of SVG to avoid artefact, then downscale to requested size
-        const aaFactor = Math.ceil((2 * size) / Math.min(viewBox[2], viewBox[3]))
-        const [x, y, w, h] = viewBox.map(v => v * aaFactor)
-        const dx = ((x % 1) + 1) % 1
-        const dy = ((y % 1) + 1) % 1
-
-        const container = new DOMParser().parseFromString(xml, 'text/xml')
-        const rootEl = Array.from(container.getElementsByTagName('svg'))
-        if (!rootEl.length) return
-        const svg = rootEl[0]
-        svg.setAttribute('width', w.toFixed(10))
-        svg.setAttribute('height', h.toFixed(10))
-
-        const serializer = new XMLSerializer()
-        let source = serializer.serializeToString(svg)
-
-        source = '<?xml version="1.0" standalone="no"?>\r\n' + source
-
-        const svg64 = btoa(source)
-        const image64 = 'data:image/svg+xml;base64,' + svg64
-        const image = new Image()
-
-        return new Promise<void>((resolve, reject) => {
-            image.onload = (): void => {
-                let aaCanvas: HTMLCanvasElement | OffscreenCanvas
-                try {
-                    aaCanvas = new OffscreenCanvas(Math.ceil(w + dx + 2), Math.ceil(h + dy + 2))
-                } catch (_) {
-                    // Fallback to regular canvas element
-                    aaCanvas = document.createElement('canvas')
-                    aaCanvas.width = Math.ceil(w + dx + 2)
-                    aaCanvas.height = Math.ceil(h + dy + 2)
-                }
-                aaCanvas.getContext('2d')?.drawImage(image, dx + 1, dy + 1, w, h)
-                const imgData = lanczosResize(aaCanvas, {
-                    width: width - 2 * margin,
-                    height: height - 2 * margin
-                })
-
-                canvas?.getContext('2d')?.putImageData(imgData, margin, margin)
-                resolve()
-            }
-            image.onerror = image.onabort = reject
-
-            image.src = image64
-        })
+    const canvasDrawingPromise = drawCode(qrCode, width - 2 * margin, height - 2 * margin).then((code) => {
+        if (code) canvas.getContext('2d')?.putImageData(code.data, margin + code.x, margin + code.y)
     })
 
     return { canvas, canvasDrawingPromise }
