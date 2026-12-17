@@ -2,9 +2,16 @@ import { browserImageTools } from '../../tools/browser-image-tools.js'
 import { createImageElement } from '../../utils/image.js'
 import type { GeneratorMask, Options, Plugin } from '../../utils/options.js'
 import { extendSVG } from '../utils.js'
+import { scopeImage } from './scope-image.js'
 import { analyzeArea, AreaWindow, closeGrid, FillRule, pathToPolygons, Point, polygonBounds, rasterizePolygons, Square, squareFits } from './raster.js'
 
 export type { FillRule, Square } from './raster.js'
+
+/**
+ * Added to the ids and class names of an SVG image drawn inline, so they can't clash with the logo's or the code's;
+ * the image itself has the id `image-mask` unless it has its own
+ */
+export const imageMaskSuffix = '-image-mask'
 
 export interface ImageMaskPluginOptions {
     /** Image drawn behind the QR code */
@@ -214,6 +221,7 @@ export default class ImageMaskPlugin implements Plugin {
         extendSVG(svg, { left: vb[0] - x, top: vb[1] - y, right: x + w - vb[0] - vb[2], bottom: y + h - vb[1] - vb[3] })
 
         const element = createImageElement(options.document, href, { x, y, width: w, height: h })
+        if (element.localName == 'svg') scopeImage(element, imageMaskSuffix, 'image-mask')
         const defs = svg.getElementsByTagName('defs')[0]
         svg.insertBefore(element, defs ? defs.nextSibling : svg.firstChild)
     }

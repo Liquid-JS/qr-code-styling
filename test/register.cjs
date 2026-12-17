@@ -8,6 +8,7 @@ require('source-map-support/register.js')
 require('jsdom-global')(undefined, { resources: 'usable', pretendToBeVisual: true })
 
 global.XMLSerializer = global.window.XMLSerializer
+global.DOMParser = global.window.DOMParser
 global.atob = (data) => Buffer.from(data, 'base64').toString('binary')
 
 // Better Set inspection for failed tests

@@ -205,6 +205,8 @@ const qrCode = new QRCodeStyling({
 
 Background and border options are ignored, as the image defines the size of the output. Leave an even gap between the path and the shape's edge in the image, so the code doesn't run into it.
 
+An SVG image is drawn inline. Its ids and class names get the suffix `-image-mask` (`imageMaskSuffix`), and its style rules apply only inside it, so it can't restyle the logo or the code. The image's root element gets the id `image-mask` if it has none.
+
 See [Image mask](https://qrky.to/docs/qr-styling/image-mask/) for every option, four samples, and what keeps the code scannable.
 
 #### Your own shapes

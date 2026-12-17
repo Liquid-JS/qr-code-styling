@@ -236,4 +236,28 @@ export class ImageMaskPluginTest {
         expect(svg).to.contain(`width="${img[3]}" height="${img[4]}"`)
         expect(svg).to.not.contain('clipPath')
     }
+
+    @test('Keep an SVG mask image apart from an SVG logo with the same ids and classes')
+    async scope() {
+        const logo = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><style>.cls-1 { fill: url(#g) }</style>'
+            + '<linearGradient id="g"/><rect class="cls-1" width="10" height="10"/></svg>'
+        const svgImage = `data:image/svg+xml;base64,${Buffer.from(logo).toString('base64')}`
+        const imageTools: typeof browserImageTools = {
+            getSize: async () => ({ width: 10, height: 10 }),
+            toDataURL: async (src) => src as string
+        }
+        ImageMaskPlugin.clearCache()
+        const svg = (await new QRCodeStyling({
+            data: 'TEST',
+            image: svgImage,
+            imageTools,
+            plugins: [new ImageMaskPlugin({ image: svgImage, path: 'M 0 0 H 10 V 10 H 0 Z' })]
+        }).serialize())!
+        // The logo as it is
+        expect(svg).to.contain('<style>.cls-1 { fill: url(#g) }</style><linearGradient id="g"/><rect class="cls-1"')
+        // The mask image to itself
+        expect(svg).to.contain('id="image-mask"')
+        expect(svg).to.contain('<style>#image-mask .cls-1-image-mask { fill: url(#g-image-mask) }</style>'
+            + '<linearGradient id="g-image-mask"/><rect class="cls-1-image-mask"')
+    }
 }
