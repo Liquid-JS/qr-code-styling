@@ -202,7 +202,7 @@ const qrCode = new QRCodeStyling({
     plugins: [
         new ImageMaskPlugin({
             image: 'https://example.com/heart.png',
-            // Area to fill with QR code segments, in the image coordinate space
+            // Area to fill with QR code segments, in the image's viewBox (pixels for a raster image)
             path: 'M 256 464 C 120 360 32 270 32 158 A 114 114 0 0 1 256 128 A 114 114 0 0 1 480 158 C 480 270 392 360 256 464 Z',
             fillRule: 'nonzero'
         })

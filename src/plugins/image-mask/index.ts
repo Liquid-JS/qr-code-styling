@@ -1,7 +1,9 @@
 import { browserImageTools } from '../../tools/browser-image-tools.js'
-import { createImageElement } from '../../utils/image.js'
+import { inlineImage } from '../../utils/image.js'
 import type { GeneratorMask, Options, Plugin } from '../../utils/options.js'
+import { numToAttr, svgAttr } from '../../utils/svg.js'
 import { extendSVG } from '../utils.js'
+import { frameImage } from './frame.js'
 import { scopeImage } from './scope-image.js'
 import { analyzeArea, AreaWindow, closeGrid, FillRule, pathToPolygons, Point, polygonBounds, rasterizePolygons, Square, squareFits } from './raster.js'
 
@@ -16,7 +18,10 @@ export const imageMaskSuffix = '-image-mask'
 export interface ImageMaskPluginOptions {
     /** Image drawn behind the QR code */
     image: string | Buffer | Blob
-    /** Path data (in the image coordinate space) outlining the area to fill with QR code segments */
+    /**
+     * Path data outlining the area to fill with QR code segments, in the image's coordinates: an SVG's `viewBox`
+     * (`0 0 width height` if it has none), or pixels for other images. The image is drawn at those proportions.
+     */
     path: string
     /**
      * Fill rule of the path
@@ -206,21 +211,26 @@ export default class ImageMaskPlugin implements Plugin {
         // An earlier plugin's mask takes precedence
         const entry = mask && Array.from(masks.values()).find((m) => m.mask.mask === mask.mask)
         if (!mask || !entry) return
-        const [{ width, height }, href] = await this.getImageData(options)
+        const [size, href] = await this.getImageData(options)
+        const element = inlineImage(options.document, href)
+        const frame = frameImage(element, size)
 
         // Image units per segment
         const cell = square.size / mask.count
         const scale = mask.dotSize / cell
-        const x = mask.x - entry.origin[0] * scale
-        const y = mask.y - entry.origin[1] * scale
-        const w = width * scale
-        const h = height * scale
+        const x = mask.x + (frame.x - entry.origin[0]) * scale
+        const y = mask.y + (frame.y - entry.origin[1]) * scale
+        const w = frame.width * scale
+        const h = frame.height * scale
 
         // Extend the SVG to the image bounds
         const vb = (svg.getAttribute('viewBox') || '').split(' ').map(parseFloat)
         extendSVG(svg, { left: vb[0] - x, top: vb[1] - y, right: x + w - vb[0] - vb[2], bottom: y + h - vb[1] - vb[3] })
 
-        const element = createImageElement(options.document, href, { x, y, width: w, height: h })
+        element.setAttribute('x', numToAttr(x))
+        element.setAttribute('y', numToAttr(y))
+        element.setAttribute('width', svgAttr`${w}px`)
+        element.setAttribute('height', svgAttr`${h}px`)
         if (element.localName == 'svg') scopeImage(element, imageMaskSuffix, 'image-mask')
         const defs = svg.getElementsByTagName('defs')[0]
         svg.insertBefore(element, defs ? defs.nextSibling : svg.firstChild)

@@ -98,13 +98,9 @@ export function calculateImageSize({
 }
 
 /**
- * Create an element drawing the image (a data URL) within the bounds; SVG images are embedded inline
+ * An element drawing the image (a data URL), as it is: SVG images are embedded inline, with their own attributes
  */
-export function createImageElement(
-    document: Document,
-    imageUrl: string,
-    { x, y, width, height }: { x: number, y: number, width: number, height: number }
-): SVGElement {
+export function inlineImage(document: Document, imageUrl: string): SVGElement {
     let image: SVGElement = document.createElementNS('http://www.w3.org/2000/svg', 'image')
     image.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', imageUrl || '')
 
@@ -132,7 +128,18 @@ export function createImageElement(
             }
         }
     }
+    return image
+}
 
+/**
+ * Create an element drawing the image (a data URL) within the bounds; SVG images are embedded inline
+ */
+export function createImageElement(
+    document: Document,
+    imageUrl: string,
+    { x, y, width, height }: { x: number, y: number, width: number, height: number }
+): SVGElement {
+    const image = inlineImage(document, imageUrl)
     image.setAttribute('x', numToAttr(x))
     image.setAttribute('y', numToAttr(y))
     image.setAttribute('width', svgAttr`${width}px`)

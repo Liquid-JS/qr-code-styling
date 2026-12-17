@@ -260,4 +260,34 @@ export class ImageMaskPluginTest {
         expect(svg).to.contain('<style>#image-mask .cls-1-image-mask { fill: url(#g-image-mask) }</style>'
             + '<linearGradient id="g-image-mask"/><rect class="cls-1-image-mask"')
     }
+
+    @test('Place an SVG image by its viewBox, or by its width and height without one')
+    async frame() {
+        // The browser's default size for an SVG it can't measure
+        const imageTools: typeof browserImageTools = {
+            getSize: async () => ({ width: 150, height: 150 }),
+            toDataURL: async (src) => src as string
+        }
+        const place = async (source: string, path: string) => {
+            ImageMaskPlugin.clearCache()
+            const svg = (await new QRCodeStyling({
+                data: 'TEST',
+                imageTools,
+                plugins: [new ImageMaskPlugin({ image: `data:image/svg+xml;base64,${Buffer.from(source).toString('base64')}`, path })]
+            }).serialize())!
+            const element = svg.match(/<svg [^>]*id="image-mask"[^>]*>/)![0]
+            const attr = (name: string) => element.match(new RegExp(` ${name}="([^"]*)"`))?.[1]
+            return { x: attr('x'), y: attr('y'), width: attr('width'), height: attr('height'), viewBox: attr('viewBox') }
+        }
+        const reference = await place('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100"/>', 'M 20 20 H 80 V 80 H 20 Z')
+        expect(reference.width).to.not.equal(reference.height)
+        // An offset viewBox, with a width and height of other proportions
+        expect(await place(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 50 200 100" width="1000" height="1000"/>',
+            'M 120 70 H 180 V 130 H 120 Z'
+        )).to.deep.equal({ ...reference, viewBox: '100 50 200 100' })
+        // No viewBox: its width and height, in any absolute unit, become one
+        expect(await place('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100"/>', 'M 20 20 H 80 V 80 H 20 Z')).to.deep.equal(reference)
+        expect(await place('<svg xmlns="http://www.w3.org/2000/svg" width="150pt" height="75pt"/>', 'M 20 20 H 80 V 80 H 20 Z')).to.deep.equal(reference)
+    }
 }
