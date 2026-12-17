@@ -23,7 +23,8 @@ ids and style sheets then share the page with everything else on it, including o
 <pre><code class="js"><span class="hl-7">canvas</span><span class="hl-2">.</span><span class="hl-7">width</span><span class="hl-2"> = </span><span class="hl-7">canvas</span><span class="hl-2">.</span><span class="hl-7">clientWidth</span><span class="hl-2"> * </span><span class="hl-7">devicePixelRatio</span><br/><span class="hl-7">canvas</span><span class="hl-2">.</span><span class="hl-7">height</span><span class="hl-2"> = </span><span class="hl-7">canvas</span><span class="hl-2">.</span><span class="hl-7">clientHeight</span><span class="hl-2"> * </span><span class="hl-7">devicePixelRatio</span><br/><span class="hl-6">await</span><span class="hl-2"> </span><span class="hl-7">browserUtils</span><span class="hl-2">.</span><span class="hl-11">drawOnCanvas</span><span class="hl-2">(</span><span class="hl-7">qrCode</span><span class="hl-2">, </span><span class="hl-7">canvas</span><span class="hl-2">)</span>
 </code><button type="button">Copy</button></pre>
 
-<p>The code is drawn at four times the size its SVG gives, and the browser scales that to the canvas, which is quick.
+<p>The code is drawn at four times the size its SVG gives, and the browser scales that to the canvas, which is quick;
+by halves while it's more than twice the canvas's size, as one step would skip pixels and leave edges jagged.
 Given <code>resize</code>, it's drawn and scaled down as raster downloads are instead (see <code>download</code>).</p>
 </div>
 <div class="tsd-parameters">
@@ -34,7 +35,7 @@ Given <code>resize</code>, it's drawn and scaled down as raster downloads are in
 <li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">resize</span>: <a href="../types/index.Resize.html" class="tsd-signature-type tsd-kind-type-alias">Resize</a></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/Liquid-JS/qr-code-styling/blob/1dea6271c67c3a9ab500812737491cecc550656c/src/tools/browser-utils.ts#L120">src/tools/browser-utils.ts:120</a></li></ul></aside></div></li></ul></section></div>
+<li>Defined in <a href="https://github.com/Liquid-JS/qr-code-styling/blob/87be1c757e198a6b0a604ce7019a561538371d33/src/tools/browser-utils.ts#L125">src/tools/browser-utils.ts:125</a></li></ul></aside></div></li></ul></section></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
