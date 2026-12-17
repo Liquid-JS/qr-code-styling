@@ -12,10 +12,10 @@ export enum FileExtension {
 }
 
 /**
- * Draw the code to fit within `width` × `height` pixels, keeping its proportions; it's drawn at least twice as large
- * and scaled down with `resize`, so edges come out clean. `x` and `y` centre it in the area.
+ * Draw the code at least twice as large as it fits within `width` × `height` pixels, keeping its proportions, so it
+ * comes out clean once scaled down to `width` × `height` of `size`; `x` and `y` centre it in the area.
  */
-async function drawCode(xml: string | undefined, width: number, height: number, resize: Resize = lanczos) {
+async function drawLarge(xml: string | undefined, width: number, height: number) {
     const match = xml?.match(/viewBox="([^"]+)"/i)
     if (!xml || !match) return
     const viewBox = match[1].split(/\s+/g).map(parseFloat)
@@ -57,10 +57,22 @@ async function drawCode(xml: string | undefined, width: number, height: number, 
     if (!ctx) return
     ctx.drawImage(image, dx + 1, dy + 1, w, h)
     return {
-        data: await resize(ctx.getImageData(0, 0, aaCanvas.width, aaCanvas.height), size.width, size.height),
+        canvas: aaCanvas,
+        ctx,
+        size,
         x: Math.floor((width - size.width) / 2),
         y: Math.floor((height - size.height) / 2)
     }
+}
+
+/**
+ * Draw the code to fit within `width` × `height` pixels, scaled down with `resize`; `x` and `y` centre it in the area
+ */
+async function drawCode(xml: string | undefined, width: number, height: number, resize: Resize) {
+    const code = await drawLarge(xml, width, height)
+    if (!code) return
+    const { canvas, ctx, size, x, y } = code
+    return { data: await resize(ctx.getImageData(0, 0, canvas.width, canvas.height), size.width, size.height), x, y }
 }
 
 /**
@@ -78,7 +90,7 @@ export function drawToCanvas(
     canvas.width = width
     canvas.height = height
 
-    const canvasDrawingPromise = qrCode.serialize().then(xml => drawCode(xml, width - 2 * margin, height - 2 * margin)).then((code) => {
+    const canvasDrawingPromise = qrCode.serialize().then(xml => drawCode(xml, width - 2 * margin, height - 2 * margin, lanczos)).then((code) => {
         if (code) canvas.getContext('2d')?.putImageData(code.data, margin + code.x, margin + code.y)
     })
 
@@ -87,7 +99,7 @@ export function drawToCanvas(
 
 /**
  * Draw the code on a canvas, replacing what's on it. The code fills the canvas (centred, keeping its proportions)
- * and is drawn at least twice as large, then scaled down, as for raster downloads, so its edges stay clean.
+ * and is drawn at least twice as large, then scaled down, so its edges stay clean.
  *
  * This is the way to show a code on a page. Inserting the SVG (`append`) suits demos and debugging, but the SVG's
  * ids and style sheets then share the page with everything else on it, including other codes.
@@ -100,9 +112,10 @@ export function drawToCanvas(
  * await browserUtils.drawOnCanvas(qrCode, canvas)
  * ```
  *
- * `resize` scales the large drawing down, with `lanczos` from `@liquid-js/qr-code-styling/resize` unless given. For a
- * large canvas that takes a moment, e.g. about a tenth of a second for 840 × 840 pixels on a laptop and longer on a
- * phone; to keep the page responsive meanwhile, run it in a worker:
+ * Unless `resize` is given, the browser scales the drawing down, which is quick. For the quality of raster downloads,
+ * pass `lanczos` from `@liquid-js/qr-code-styling/resize`; for a large canvas that takes a moment, e.g. about a tenth
+ * of a second for 840 × 840 pixels on a laptop and longer on a phone. To keep the page responsive meanwhile, run it
+ * in a worker:
  *
  * ```js
  * // resize-worker.js
@@ -126,13 +139,24 @@ export function drawToCanvas(
 export async function drawOnCanvas(
     qrCode: QRCodeStyling | string | undefined,
     canvas: HTMLCanvasElement | OffscreenCanvas,
-    resize: Resize = lanczos
+    resize?: Resize
 ): Promise<void> {
-    const code = await drawCode(typeof qrCode == 'object' ? await qrCode.serialize() : qrCode, canvas.width, canvas.height, resize)
+    const xml = typeof qrCode == 'object' ? await qrCode.serialize() : qrCode
     const ctx = canvas.getContext('2d')
-    if (!code || !ctx) return
-    ctx.clearRect(0, 0, canvas.width, canvas.height)
-    ctx.putImageData(code.data, code.x, code.y)
+    if (!ctx) return
+    if (resize) {
+        const code = await drawCode(xml, canvas.width, canvas.height, resize)
+        if (!code) return
+        ctx.clearRect(0, 0, canvas.width, canvas.height)
+        ctx.putImageData(code.data, code.x, code.y)
+    } else {
+        const code = await drawLarge(xml, canvas.width, canvas.height)
+        if (!code) return
+        ctx.clearRect(0, 0, canvas.width, canvas.height)
+        ctx.imageSmoothingEnabled = true
+        ctx.imageSmoothingQuality = 'high'
+        ctx.drawImage(code.canvas, code.x, code.y, code.size.width, code.size.height)
+    }
 }
 
 export async function download(

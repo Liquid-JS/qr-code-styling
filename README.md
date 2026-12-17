@@ -103,9 +103,9 @@ Design a code in the [QRky generator](https://qrky.to/generator/link/) and copy 
 </html>
 ```
 
-`drawOnCanvas` draws the code larger and scales it down, the same way PNG, JPEG and WebP downloads are made, so edges come out clean. Call it again after `qrCode.update(...)`. It also takes the SVG from `qrCode.serialize()`, e.g. one you've already made.
+`drawOnCanvas` draws the code larger and lets the browser scale it down, which is quick and keeps edges clean. Call it again after `qrCode.update(...)`. It also takes the SVG from `qrCode.serialize()`, e.g. one you've already made.
 
-Scaling down takes a moment for a large canvas, e.g. a phone-sized one. To keep the page responsive meanwhile, pass a function that scales in a worker:
+For the quality of PNG, JPEG and WebP downloads, pass `lanczos` from `@liquid-js/qr-code-styling/resize` as the third argument. That takes a moment for a large canvas, e.g. a phone-sized one, so to keep the page responsive meanwhile, pass a function that scales in a worker instead:
 
 ```js
 // resize-worker.js

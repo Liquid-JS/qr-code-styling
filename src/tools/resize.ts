@@ -200,7 +200,7 @@ export function resample(
 export type Resize = (image: ImageData, width: number, height: number) => ImageData | Promise<ImageData>
 
 /**
- * Scale `image` to `width` × `height` pixels with the Lanczos filter that raster downloads and `drawOnCanvas` use. It
+ * Scale `image` to `width` × `height` pixels with the Lanczos filter of raster downloads, e.g. for `drawOnCanvas`. It
  * needs nothing from the page, so it runs in a worker as well.
  */
 export function lanczos(image: ImageData, width: number, height: number): ImageData {
