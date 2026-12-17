@@ -11,6 +11,18 @@ export enum FileExtension {
     webp = 'webp'
 }
 
+function createCanvas(width: number, height: number): HTMLCanvasElement | OffscreenCanvas {
+    try {
+        return new OffscreenCanvas(width, height)
+    } catch (_) {
+        // Fallback to regular canvas element
+        const canvas = document.createElement('canvas')
+        canvas.width = width
+        canvas.height = height
+        return canvas
+    }
+}
+
 /**
  * Draw the code `aaFactor` times the size its SVG gives, by default at least twice as large as it fits within
  * `width` × `height` pixels, keeping its proportions, to be scaled to `width` × `height` of `size`; `x` and `y` centre
@@ -45,15 +57,7 @@ async function drawLarge(xml: string | undefined, width: number, height: number,
         image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(source)
     })
 
-    let aaCanvas: HTMLCanvasElement | OffscreenCanvas
-    try {
-        aaCanvas = new OffscreenCanvas(Math.ceil(w + dx + 2), Math.ceil(h + dy + 2))
-    } catch (_) {
-        // Fallback to regular canvas element
-        aaCanvas = document.createElement('canvas')
-        aaCanvas.width = Math.ceil(w + dx + 2)
-        aaCanvas.height = Math.ceil(h + dy + 2)
-    }
+    const aaCanvas = createCanvas(Math.ceil(w + dx + 2), Math.ceil(h + dy + 2))
     const ctx = aaCanvas.getContext('2d')
     if (!ctx) return
     ctx.drawImage(image, dx + 1, dy + 1, w, h)
@@ -114,7 +118,8 @@ export function drawToCanvas(
  * await browserUtils.drawOnCanvas(qrCode, canvas)
  * ```
  *
- * The code is drawn at four times the size its SVG gives, and the browser scales that to the canvas, which is quick.
+ * The code is drawn at four times the size its SVG gives, and the browser scales that to the canvas, which is quick;
+ * by halves while it's more than twice the canvas's size, as one step would skip pixels and leave edges jagged.
  * Given `resize`, it's drawn and scaled down as raster downloads are instead (see `download`).
  */
 export async function drawOnCanvas(
@@ -133,8 +138,14 @@ export async function drawOnCanvas(
     } else {
         const code = await drawLarge(xml, canvas.width, canvas.height, 4)
         if (!code) return
+        let drawing = code.canvas
+        while (drawing.width >= 2 * code.size.width) {
+            const half = createCanvas(Math.round(drawing.width / 2), Math.round(drawing.height / 2))
+            half.getContext('2d')?.drawImage(drawing, 0, 0, half.width, half.height)
+            drawing = half
+        }
         ctx.clearRect(0, 0, canvas.width, canvas.height)
-        ctx.drawImage(code.canvas, code.x, code.y, code.size.width, code.size.height)
+        ctx.drawImage(drawing, code.x, code.y, code.size.width, code.size.height)
     }
 }
 
