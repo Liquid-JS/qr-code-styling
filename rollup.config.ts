@@ -33,6 +33,7 @@ export default new Array<RollupOptions>(
         input: {
             'qr-code-styling': 'src/index.ts',
             'kanji': 'src/kanji.ts',
+            'resize': 'src/resize.ts',
             'plugin-utils': 'src/plugins/utils.ts',
             'border-plugin': 'src/plugins/border.ts',
             'event-plugin': 'src/plugins/event.ts',

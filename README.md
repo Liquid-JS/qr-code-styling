@@ -105,6 +105,30 @@ Design a code in the [QRky generator](https://qrky.to/generator/link/) and copy 
 
 `drawOnCanvas` draws the code larger and scales it down, the same way PNG, JPEG and WebP downloads are made, so edges come out clean. Call it again after `qrCode.update(...)`. It also takes the SVG from `qrCode.serialize()`, e.g. one you've already made.
 
+Scaling down takes a moment for a large canvas, e.g. a phone-sized one. To keep the page responsive meanwhile, pass a function that scales in a worker:
+
+```js
+// resize-worker.js
+import { lanczos } from '@liquid-js/qr-code-styling/resize'
+
+onmessage = ({ data: { image, width, height }, ports: [port] }) => {
+    const resized = lanczos(image, width, height)
+    port.postMessage(resized, [resized.data.buffer])
+}
+```
+
+```js
+// On the page: each call gets its answer on a channel of its own
+const worker = new Worker(new URL('./resize-worker.js', import.meta.url), { type: 'module' })
+const resize = (image, width, height) => new Promise(resolve => {
+    const { port1, port2 } = new MessageChannel()
+    port1.onmessage = ({ data }) => resolve(data)
+    worker.postMessage({ image, width, height }, [image.data.buffer, port2])
+})
+
+await browserUtils.drawOnCanvas(qrCode, canvas, resize)
+```
+
 `qrCode.append(element)` inserts the SVG into the page instead, and updates it with the code. It suits demos and debugging: the SVG's ids and style sheets then share the page with everything else on it, including other codes.
 
 ### Plugins

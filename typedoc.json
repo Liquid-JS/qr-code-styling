@@ -11,7 +11,8 @@
         "./src/plugins/wifi.ts",
         "./src/plugins/vcard.ts",
         "./src/plugins/event.ts",
-        "./src/kanji.ts"
+        "./src/kanji.ts",
+        "./src/resize.ts"
     ],
     "out": "docs",
     "hostedBaseUrl": "https://liquid-js.github.io/qr-code-styling/",

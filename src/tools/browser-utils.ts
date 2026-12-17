@@ -2,7 +2,7 @@ import { QRCodeStyling } from '../core/qr-code-styling.js'
 import { RecursivePartial } from '../types/helper.js'
 import { CanvasOptions, defaultCanvasOptions, sanitizeCanvasOptions } from '../utils/canvas-options.js'
 import { mergeDeep } from '../utils/merge.js'
-import { lanczosResize } from './resize.js'
+import { lanczos, Resize } from './resize.js'
 
 export enum FileExtension {
     svg = 'svg',
@@ -13,9 +13,9 @@ export enum FileExtension {
 
 /**
  * Draw the code to fit within `width` × `height` pixels, keeping its proportions; it's drawn at least twice as large
- * and scaled down (Lanczos), so edges come out clean. `x` and `y` centre it in the area.
+ * and scaled down with `resize`, so edges come out clean. `x` and `y` centre it in the area.
  */
-async function drawCode(xml: string | undefined, width: number, height: number) {
+async function drawCode(xml: string | undefined, width: number, height: number, resize: Resize = lanczos) {
     const match = xml?.match(/viewBox="([^"]+)"/i)
     if (!xml || !match) return
     const viewBox = match[1].split(/\s+/g).map(parseFloat)
@@ -53,9 +53,11 @@ async function drawCode(xml: string | undefined, width: number, height: number) 
         aaCanvas.width = Math.ceil(w + dx + 2)
         aaCanvas.height = Math.ceil(h + dy + 2)
     }
-    aaCanvas.getContext('2d')?.drawImage(image, dx + 1, dy + 1, w, h)
+    const ctx = aaCanvas.getContext('2d')
+    if (!ctx) return
+    ctx.drawImage(image, dx + 1, dy + 1, w, h)
     return {
-        data: lanczosResize(aaCanvas, size),
+        data: await resize(ctx.getImageData(0, 0, aaCanvas.width, aaCanvas.height), size.width, size.height),
         x: Math.floor((width - size.width) / 2),
         y: Math.floor((height - size.height) / 2)
     }
@@ -97,9 +99,36 @@ export function drawToCanvas(
  * canvas.height = canvas.clientHeight * devicePixelRatio
  * await browserUtils.drawOnCanvas(qrCode, canvas)
  * ```
+ *
+ * `resize` scales the large drawing down, with `lanczos` from `@liquid-js/qr-code-styling/resize` unless given. For a
+ * large canvas that takes a moment, e.g. about a tenth of a second for 840 × 840 pixels on a laptop and longer on a
+ * phone; to keep the page responsive meanwhile, run it in a worker:
+ *
+ * ```js
+ * // resize-worker.js
+ * import { lanczos } from '@liquid-js/qr-code-styling/resize'
+ *
+ * onmessage = ({ data: { image, width, height }, ports: [port] }) => {
+ *     const resized = lanczos(image, width, height)
+ *     port.postMessage(resized, [resized.data.buffer])
+ * }
+ *
+ * // on the page: each call gets its answer on a channel of its own
+ * const worker = new Worker(new URL('./resize-worker.js', import.meta.url), { type: 'module' })
+ * const resize = (image, width, height) => new Promise(resolve => {
+ *     const { port1, port2 } = new MessageChannel()
+ *     port1.onmessage = ({ data }) => resolve(data)
+ *     worker.postMessage({ image, width, height }, [image.data.buffer, port2])
+ * })
+ * await browserUtils.drawOnCanvas(qrCode, canvas, resize)
+ * ```
  */
-export async function drawOnCanvas(qrCode: QRCodeStyling | string | undefined, canvas: HTMLCanvasElement | OffscreenCanvas): Promise<void> {
-    const code = await drawCode(typeof qrCode == 'object' ? await qrCode.serialize() : qrCode, canvas.width, canvas.height)
+export async function drawOnCanvas(
+    qrCode: QRCodeStyling | string | undefined,
+    canvas: HTMLCanvasElement | OffscreenCanvas,
+    resize: Resize = lanczos
+): Promise<void> {
+    const code = await drawCode(typeof qrCode == 'object' ? await qrCode.serialize() : qrCode, canvas.width, canvas.height, resize)
     const ctx = canvas.getContext('2d')
     if (!code || !ctx) return
     ctx.clearRect(0, 0, canvas.width, canvas.height)

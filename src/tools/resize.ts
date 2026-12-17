@@ -61,14 +61,6 @@ function createCache(kernel: Kernel, cachePrecision: number, filterSize: number)
     return cache
 }
 
-function baseLength(val: number | SVGAnimatedLength) {
-    if (typeof val == 'object') {
-        val.baseVal.convertToSpecifiedUnits(val.baseVal.SVG_LENGTHTYPE_PX)
-        return val.baseVal.value
-    }
-    return val
-}
-
 /**
  * Where an output row or column reads from: the first source index of each, how many it reads, and the kernel term of
  * each read (`stride` per row or column).
@@ -174,23 +166,20 @@ export function resample(
     }
 }
 
-export function lanczosResize(canvas: HTMLCanvasElement | OffscreenCanvas, opt: {
-    width: number
-    height: number
-}, kernel = Kernels[KernelType.Lanczos]): ImageData {
-    const cwidth = baseLength((canvas as any).width)
-    const cheight = baseLength((canvas as any).height)
-    const ctx = canvas.getContext('2d')!
+/**
+ * Scales an image to `width` × `height` pixels: a function such as `lanczos`, or one that hands the image to a worker
+ * and returns a promise of its answer.
+ */
+export type Resize = (image: ImageData, width: number, height: number) => ImageData | Promise<ImageData>
 
-    const { width, height } = opt
-
-    const src = ctx.getImageData(0, 0, cwidth, cheight)
-    const dst = ctx.createImageData(width, height)
-
-    // No need to resize
-    if (src.data.length == dst.data.length)
-        return src
-
-    resample(src.data, cwidth, cheight, dst.data, width, height, kernel)
-    return dst
+/**
+ * Scale `image` to `width` × `height` pixels with the Lanczos filter that raster downloads and `drawOnCanvas` use. It
+ * needs nothing from the page, so it runs in a worker as well.
+ */
+export function lanczos(image: ImageData, width: number, height: number): ImageData {
+    if (image.width == width && image.height == height)
+        return image
+    const resized = new ImageData(width, height)
+    resample(image.data, image.width, image.height, resized.data, width, height)
+    return resized
 }
