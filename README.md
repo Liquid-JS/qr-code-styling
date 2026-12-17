@@ -9,10 +9,10 @@ Styled QR codes as SVG, PNG or canvas in the browser and Node.js: dot and corner
 **[Docs](https://qrky.to/docs/qr-styling/quickstart/)** · **[Generator](https://qrky.to/generator/link/)** · **[API reference](https://liquid-js.github.io/qr-code-styling/)** · **[CLI](https://qrky.to/docs/qr-styling-cli/quickstart/)**
 
 <p>
-<a href="https://qrky.to/generator/link/"><img src="https://raw.githubusercontent.com/Liquid-JS/qr-code-styling/master/.github/assets/example-border.png" width="200" alt="A round code in a purple-to-blue gradient, with a border reading Make your QR codes pop with QRky.to" /></a>
-<a href="https://qrky.to/generator/link/"><img src="https://raw.githubusercontent.com/Liquid-JS/qr-code-styling/master/.github/assets/example-background.png" width="200" alt="A round code with soft dots over a background image" /></a>
-<a href="https://qrky.to/generator/link/"><img src="https://raw.githubusercontent.com/Liquid-JS/qr-code-styling/master/.github/assets/example-image-mask.png" width="200" alt="A code filling a pink heart, drawn with the image mask plugin" /></a>
-<a href="https://qrky.to/generator/link/"><img src="https://raw.githubusercontent.com/Liquid-JS/qr-code-styling/master/.github/assets/example-overlay.png" width="200" alt="A blue code with circuit corners and a logo over it" /></a>
+<a href="https://qrky.to/generator/link/"><img src="https://raw.githubusercontent.com/Liquid-JS/qr-code-styling/master/.github/assets/example-border.png" width="170" alt="A round code in a purple-to-blue gradient, with a border reading Make your QR codes pop with QRky.to" /></a>
+<a href="https://qrky.to/generator/link/"><img src="https://raw.githubusercontent.com/Liquid-JS/qr-code-styling/master/.github/assets/example-background.png" width="170" alt="A round code with soft dots over a background image" /></a>
+<a href="https://qrky.to/generator/link/"><img src="https://raw.githubusercontent.com/Liquid-JS/qr-code-styling/master/.github/assets/example-image-mask.png" width="170" alt="A code filling a pink heart, drawn with the image mask plugin" /></a>
+<a href="https://qrky.to/generator/link/"><img src="https://raw.githubusercontent.com/Liquid-JS/qr-code-styling/master/.github/assets/example-overlay.png" width="170" alt="A blue code with circuit corners and a logo over it" /></a>
 </p>
 
 Every code above was drawn by this library, and each one opens [qrky.to](https://qrky.to/).
@@ -23,15 +23,15 @@ Every code above was drawn by this library, and each one opens [qrky.to](https:/
 
 ## Features
 
-- **Shapes**: 25 dot shapes, corner square and corner dot shapes, and square or round codes.
-- **Colours**: solid colours or linear and radial gradients for the dots, corners and background.
-- **Logos and images**: in the centre, behind the code, or over it.
-- **Borders**: frames with rounded corners and text along them, with their fonts embedded.
-- **Image masks**: fill a shape or a logo with the code.
-- **Data plugins**: Wi-Fi networks, vCard contacts and calendar events, ready to scan.
-- **Your own shapes**: plugins that draw dots and corners with SVG.
-- **Output**: SVG that opens in design tools, PNG, JPEG and WebP downloads, or a canvas; SVG on Node.js.
-- **TypeScript**: typed options, and the same import in the browser and on Node.js.
+-   **Shapes**: 25 dot shapes, corner square and corner dot shapes, and square or round codes.
+-   **Colours**: solid colours or linear and radial gradients for the dots, corners and background.
+-   **Logos and images**: in the centre, behind the code, or over it.
+-   **Borders**: frames with rounded corners and text along them, with their fonts embedded.
+-   **Image masks**: fill a shape or a logo with the code.
+-   **Data plugins**: Wi-Fi networks, vCard contacts and calendar events, ready to scan.
+-   **Your own shapes**: plugins that draw dots and corners with SVG.
+-   **Output**: SVG that opens in design tools, PNG, JPEG and WebP downloads, or a canvas; SVG on Node.js.
+-   **TypeScript**: typed options, and the same import in the browser and on Node.js.
 
 ## Design it visually
 
@@ -131,47 +131,13 @@ await browserUtils.download(qrCode, { extension: 'png' }, { width: 1200, height:
 
 `drawToCanvas` and `drawOnCanvas` take the same function as their third argument, for a canvas drawn as downloads are.
 
-`qrCode.append(element)` inserts the SVG into the page instead, and updates it with the code. It suits demos and debugging: the SVG's ids and style sheets then share the page with everything else on it, including other codes.
+<img align="right" src="https://raw.githubusercontent.com/Liquid-JS/qr-code-styling/master/src/assets/border.png" width="240" alt="A code with two borders, the outer one reading Scan the QR code" /> `qrCode.append(element)` inserts the SVG into the page instead, and updates it with the code. It suits demos and debugging: the SVG's ids and style sheets then share the page with everything else on it, including other codes.
 
 ### Plugins
 
 Plugins are default exports of their own entry points, passed as instances in the `plugins` option. Several plugins, or several instances of one, can be combined.
 
-#### Data plugins
-
-Data plugins fill in the code's data, so a scan joins a network, saves a contact or adds an event:
-
-```ts
-import WiFiPlugin from '@liquid-js/qr-code-styling/wifi-plugin'
-import VCardPlugin from '@liquid-js/qr-code-styling/vcard-plugin'
-import EventPlugin from '@liquid-js/qr-code-styling/event-plugin'
-
-const wifi = new QRCodeStyling({
-    plugins: [new WiFiPlugin({ ssid: 'Guest', password: 'SuperSecret123', encryption: 'WPA' })]
-})
-
-const contact = new QRCodeStyling({
-    plugins: [new VCardPlugin({
-        fullName: 'Jane Smith',
-        company: 'Example Ltd',
-        email: [{ type: 'work', value: 'jane.smith@example.com' }],
-        phone: [{ type: 'cell', value: '+1 555 0100' }]
-    })]
-})
-
-const meetup = new QRCodeStyling({
-    plugins: [new EventPlugin({
-        summary: 'Design meetup',
-        start: '2027-03-04T18:00:00Z',
-        end: '2027-03-04T20:00:00Z',
-        location: 'Example Hall, London'
-    })]
-})
-```
-
-On Node.js, the event plugin needs `ical-generator`, and the vCard plugin `vcards-js` and `vcf`.
-
-#### Borders <img align="right" src="https://raw.githubusercontent.com/Liquid-JS/qr-code-styling/master/src/assets/border.png" width="240" alt="A code with two borders, the outer one reading Scan the QR code" />
+#### Borders
 
 `BorderPlugin` draws a frame around the code, with text along it. To create a QR code with a complex border:
 
@@ -216,6 +182,40 @@ const qrCode = new QRCodeStyling({
     // ...other options
 })
 ```
+
+#### Data plugins
+
+Data plugins fill in the code's data, so a scan joins a network, saves a contact or adds an event:
+
+```ts
+import WiFiPlugin from '@liquid-js/qr-code-styling/wifi-plugin'
+import VCardPlugin from '@liquid-js/qr-code-styling/vcard-plugin'
+import EventPlugin from '@liquid-js/qr-code-styling/event-plugin'
+
+const wifi = new QRCodeStyling({
+    plugins: [new WiFiPlugin({ ssid: 'Guest', password: 'SuperSecret123', encryption: 'WPA' })]
+})
+
+const contact = new QRCodeStyling({
+    plugins: [new VCardPlugin({
+        fullName: 'Jane Smith',
+        company: 'Example Ltd',
+        email: [{ type: 'work', value: 'jane.smith@example.com' }],
+        phone: [{ type: 'cell', value: '+1 555 0100' }]
+    })]
+})
+
+const meetup = new QRCodeStyling({
+    plugins: [new EventPlugin({
+        summary: 'Design meetup',
+        start: '2027-03-04T18:00:00Z',
+        end: '2027-03-04T20:00:00Z',
+        location: 'Example Hall, London'
+    })]
+})
+```
+
+On Node.js, the event plugin needs `ical-generator`, and the vCard plugin `vcards-js` and `vcf`.
 
 #### Image mask
 
