@@ -103,9 +103,9 @@ Design a code in the [QRky generator](https://qrky.to/generator/link/) and copy 
 </html>
 ```
 
-`drawOnCanvas` draws the code larger and lets the browser scale it down, which is quick and keeps edges clean. Call it again after `qrCode.update(...)`. It also takes the SVG from `qrCode.serialize()`, e.g. one you've already made.
+`drawOnCanvas` draws the code at four times the size its SVG gives and lets the browser scale it to the canvas, which is quick. Call it again after `qrCode.update(...)`. It also takes the SVG from `qrCode.serialize()`, e.g. one you've already made.
 
-For the quality of PNG, JPEG and WebP downloads, pass `lanczos` from `@liquid-js/qr-code-styling/resize` as the third argument. That takes a moment for a large canvas, e.g. a phone-sized one, so to keep the page responsive meanwhile, pass a function that scales in a worker instead:
+PNG, JPEG and WebP downloads are drawn larger and scaled down with a Lanczos filter instead, for the finest detail. That takes a moment for a large image, so to keep the page responsive meanwhile, give `download` a function that scales in a worker:
 
 ```js
 // resize-worker.js
@@ -126,8 +126,10 @@ const resize = (image, width, height) => new Promise(resolve => {
     worker.postMessage({ image, width, height }, [image.data.buffer, port2])
 })
 
-await browserUtils.drawOnCanvas(qrCode, canvas, resize)
+await browserUtils.download(qrCode, { extension: 'png' }, { width: 1200, height: 1200 }, false, resize)
 ```
+
+`drawToCanvas` and `drawOnCanvas` take the same function as their third argument, for a canvas drawn as downloads are.
 
 `qrCode.append(element)` inserts the SVG into the page instead, and updates it with the code. It suits demos and debugging: the SVG's ids and style sheets then share the page with everything else on it, including other codes.
 

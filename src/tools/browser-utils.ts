@@ -11,24 +11,12 @@ export enum FileExtension {
     webp = 'webp'
 }
 
-function createCanvas(width: number, height: number): HTMLCanvasElement | OffscreenCanvas {
-    try {
-        return new OffscreenCanvas(width, height)
-    } catch (_) {
-        // Fallback to regular canvas element
-        const canvas = document.createElement('canvas')
-        canvas.width = width
-        canvas.height = height
-        return canvas
-    }
-}
-
 /**
- * Draw the code `scale` times as large as it fits within `width` × `height` pixels or more, keeping its proportions,
- * so it comes out clean once scaled down to `width` × `height` of `size`; `x` and `y` centre it in the area. Its
- * longer side stays within `maxSide` pixels where that's still larger than `size`.
+ * Draw the code `aaFactor` times the size its SVG gives, by default at least twice as large as it fits within
+ * `width` × `height` pixels, keeping its proportions, to be scaled to `width` × `height` of `size`; `x` and `y` centre
+ * it in the area.
  */
-async function drawLarge(xml: string | undefined, width: number, height: number, scale: number, maxSide = Infinity) {
+async function drawLarge(xml: string | undefined, width: number, height: number, aaFactor?: number) {
     const match = xml?.match(/viewBox="([^"]+)"/i)
     if (!xml || !match) return
     const viewBox = match[1].split(/\s+/g).map(parseFloat)
@@ -37,8 +25,8 @@ async function drawLarge(xml: string | undefined, width: number, height: number,
     const size = { width: Math.max(1, Math.round(viewBox[2] * fit)), height: Math.max(1, Math.round(viewBox[3] * fit)) }
 
     // Ensure pixel-perfect rendering of SVG to avoid artefact, then downscale to requested size
-    const aaFactor = Math.max(Math.ceil(fit), Math.min(Math.ceil(scale * fit), Math.floor(maxSide / Math.max(viewBox[2], viewBox[3]))))
-    const [x, y, w, h] = viewBox.map(v => v * aaFactor)
+    const factor = aaFactor ?? Math.ceil(2 * fit)
+    const [x, y, w, h] = viewBox.map(v => v * factor)
     const dx = ((x % 1) + 1) % 1
     const dy = ((y % 1) + 1) % 1
 
@@ -57,7 +45,15 @@ async function drawLarge(xml: string | undefined, width: number, height: number,
         image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(source)
     })
 
-    const aaCanvas = createCanvas(Math.ceil(w + dx + 2), Math.ceil(h + dy + 2))
+    let aaCanvas: HTMLCanvasElement | OffscreenCanvas
+    try {
+        aaCanvas = new OffscreenCanvas(Math.ceil(w + dx + 2), Math.ceil(h + dy + 2))
+    } catch (_) {
+        // Fallback to regular canvas element
+        aaCanvas = document.createElement('canvas')
+        aaCanvas.width = Math.ceil(w + dx + 2)
+        aaCanvas.height = Math.ceil(h + dy + 2)
+    }
     const ctx = aaCanvas.getContext('2d')
     if (!ctx) return
     ctx.drawImage(image, dx + 1, dy + 1, w, h)
@@ -74,18 +70,20 @@ async function drawLarge(xml: string | undefined, width: number, height: number,
  * Draw the code to fit within `width` × `height` pixels, scaled down with `resize`; `x` and `y` centre it in the area
  */
 async function drawCode(xml: string | undefined, width: number, height: number, resize: Resize) {
-    const code = await drawLarge(xml, width, height, 2)
+    const code = await drawLarge(xml, width, height)
     if (!code) return
     const { canvas, ctx, size, x, y } = code
     return { data: await resize(ctx.getImageData(0, 0, canvas.width, canvas.height), size.width, size.height), x, y }
 }
 
 /**
- * Create a canvas of the given size and draw the code on it, as for raster downloads
+ * Create a canvas of the given size and draw the code on it, as for raster downloads: drawn at least twice as large,
+ * then scaled down with `resize`, by default `lanczos` from `@liquid-js/qr-code-styling/resize`.
  */
 export function drawToCanvas(
     qrCode: QRCodeStyling,
-    options?: RecursivePartial<CanvasOptions>
+    options?: RecursivePartial<CanvasOptions>,
+    resize: Resize = lanczos
 ): { canvas: HTMLCanvasElement, canvasDrawingPromise: Promise<void> | undefined } | undefined {
     const { width, height, margin } = options
         ? sanitizeCanvasOptions(mergeDeep(defaultCanvasOptions, options) as CanvasOptions)
@@ -95,7 +93,7 @@ export function drawToCanvas(
     canvas.width = width
     canvas.height = height
 
-    const canvasDrawingPromise = qrCode.serialize().then(xml => drawCode(xml, width - 2 * margin, height - 2 * margin, lanczos)).then((code) => {
+    const canvasDrawingPromise = qrCode.serialize().then(xml => drawCode(xml, width - 2 * margin, height - 2 * margin, resize)).then((code) => {
         if (code) canvas.getContext('2d')?.putImageData(code.data, margin + code.x, margin + code.y)
     })
 
@@ -103,8 +101,7 @@ export function drawToCanvas(
 }
 
 /**
- * Draw the code on a canvas, replacing what's on it. The code fills the canvas (centred, keeping its proportions)
- * and is drawn larger, then scaled down, so its edges stay clean.
+ * Draw the code on a canvas, replacing what's on it. The code fills the canvas (centred, keeping its proportions).
  *
  * This is the way to show a code on a page. Inserting the SVG (`append`) suits demos and debugging, but the SVG's
  * ids and style sheets then share the page with everything else on it, including other codes.
@@ -117,10 +114,35 @@ export function drawToCanvas(
  * await browserUtils.drawOnCanvas(qrCode, canvas)
  * ```
  *
- * Unless `resize` is given, the browser scales a drawing four times as large down in halves, which is quick. For the
- * quality of raster downloads, pass `lanczos` from `@liquid-js/qr-code-styling/resize`; for a large canvas that takes
- * a moment, e.g. about a tenth of a second for 840 × 840 pixels on a laptop and longer on a phone. To keep the page
- * responsive meanwhile, run it in a worker:
+ * The code is drawn at four times the size its SVG gives, and the browser scales that to the canvas, which is quick.
+ * Given `resize`, it's drawn and scaled down as raster downloads are instead (see `download`).
+ */
+export async function drawOnCanvas(
+    qrCode: QRCodeStyling | string | undefined,
+    canvas: HTMLCanvasElement | OffscreenCanvas,
+    resize?: Resize
+): Promise<void> {
+    const xml = typeof qrCode == 'object' ? await qrCode.serialize() : qrCode
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+    if (resize) {
+        const code = await drawCode(xml, canvas.width, canvas.height, resize)
+        if (!code) return
+        ctx.clearRect(0, 0, canvas.width, canvas.height)
+        ctx.putImageData(code.data, code.x, code.y)
+    } else {
+        const code = await drawLarge(xml, canvas.width, canvas.height, 4)
+        if (!code) return
+        ctx.clearRect(0, 0, canvas.width, canvas.height)
+        ctx.drawImage(code.canvas, code.x, code.y, code.size.width, code.size.height)
+    }
+}
+
+/**
+ * Download the code as a file, or share it with `share` where the browser can. PNG, JPEG and WebP images are drawn at
+ * least twice as large and scaled down with `resize`, by default `lanczos` from `@liquid-js/qr-code-styling/resize`.
+ * For a large image that takes a moment, e.g. about a tenth of a second for 840 × 840 pixels on a laptop and longer on
+ * a phone. To keep the page responsive meanwhile, run it in a worker:
  *
  * ```js
  * // resize-worker.js
@@ -138,45 +160,15 @@ export function drawToCanvas(
  *     port1.onmessage = ({ data }) => resolve(data)
  *     worker.postMessage({ image, width, height }, [image.data.buffer, port2])
  * })
- * await browserUtils.drawOnCanvas(qrCode, canvas, resize)
+ * await browserUtils.download(qrCode, { extension: 'png' }, { width: 1200, height: 1200 }, false, resize)
  * ```
  */
-export async function drawOnCanvas(
-    qrCode: QRCodeStyling | string | undefined,
-    canvas: HTMLCanvasElement | OffscreenCanvas,
-    resize?: Resize
-): Promise<void> {
-    const xml = typeof qrCode == 'object' ? await qrCode.serialize() : qrCode
-    const ctx = canvas.getContext('2d')
-    if (!ctx) return
-    if (resize) {
-        const code = await drawCode(xml, canvas.width, canvas.height, resize)
-        if (!code) return
-        ctx.clearRect(0, 0, canvas.width, canvas.height)
-        ctx.putImageData(code.data, code.x, code.y)
-    } else {
-        // Browsers scale a canvas down by blending neighbouring pixels only, so a step of more than half skips some
-        // and breaks fine lines up; iOS draws canvases of up to 4096 × 4096 pixels.
-        const code = await drawLarge(xml, canvas.width, canvas.height, 4, 4000)
-        if (!code) return
-        let drawing = code.canvas
-        while (drawing.width >= 2 * code.size.width) {
-            const half = createCanvas(Math.round(drawing.width / 2), Math.round(drawing.height / 2))
-            half.getContext('2d')?.drawImage(drawing, 0, 0, half.width, half.height)
-            drawing = half
-        }
-        ctx.clearRect(0, 0, canvas.width, canvas.height)
-        ctx.imageSmoothingEnabled = true
-        ctx.imageSmoothingQuality = 'high'
-        ctx.drawImage(drawing, code.x, code.y, code.size.width, code.size.height)
-    }
-}
-
 export async function download(
     qrCode: QRCodeStyling,
     downloadOptions?: { name?: string, extension: `${FileExtension}` },
     options?: RecursivePartial<CanvasOptions>,
-    share = false
+    share = false,
+    resize: Resize = lanczos
 ): Promise<void> {
     let extension: `${FileExtension}` = FileExtension.png
     let name = 'qr'
@@ -196,7 +188,7 @@ export async function download(
         if (!source) return
         url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(source)
     } else {
-        const res = drawToCanvas(qrCode, options)
+        const res = drawToCanvas(qrCode, options, resize)
         if (!res) return
         const { canvas, canvasDrawingPromise } = res
         await canvasDrawingPromise
