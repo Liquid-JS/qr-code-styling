@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [5.7.0-12](https://github.com/Liquid-JS/qr-code-styling/compare/v5.7.0-11...v5.7.0-12) (2026-12-17)
+
+### Documentation
+
+* fit the README's examples in one row on npm, and keep the border picture off its code ([c39958f](https://github.com/Liquid-JS/qr-code-styling/commit/c39958f322fd93a02dce762c48e15eb525e8fcbe))
+* redraw the banner and social preview with the wider mask gap and the larger squares ([f689cc8](https://github.com/Liquid-JS/qr-code-styling/commit/f689cc8e51ec88e291f10537238759015dfd42b0))
+* redraw the image mask example with a wider gap and the larger square ([c3ae2e9](https://github.com/Liquid-JS/qr-code-styling/commit/c3ae2e9abaaf98b1553b10e0e80dbe6a2854a33c))
+
+### Bug Fixes
+
+* fit the largest square for the image mask's code where smaller ones cover the same spot ([0973d19](https://github.com/Liquid-JS/qr-code-styling/commit/0973d19fc211d2e818046a3a707bc03be24be8f0))
+
 ## [5.7.0-11](https://github.com/Liquid-JS/qr-code-styling/compare/v5.7.0-10...v5.7.0-11) (2026-12-17)
 
 ### Bug Fixes
