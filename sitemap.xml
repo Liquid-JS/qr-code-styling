@@ -2,322 +2,322 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/index.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/modules.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/hierarchy.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/modules/index.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/enums/index.GradientType.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/enums/index.DotType.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/enums/index.CornerDotType.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/enums/index.CornerSquareType.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/enums/index.ShapeType.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/enums/index.ImageMode.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/enums/index.ErrorCorrectionLevel.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/enums/index.Mode.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/classes/index.QRCodeStyling.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/interfaces/index.CanvasOptions.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/interfaces/index.ColorElementValue.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/interfaces/index.Gradient.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/interfaces/index.GeneratorMask.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/interfaces/index.AppliedMask.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/interfaces/index.Plugin.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/interfaces/index.Options.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/types/index.ExtensionFunction.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/types/index.Resize.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/types/index.RecursivePartial.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/types/index.TypeNumber.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/variables/index.browserUtils.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/variables/index.imageSuffix.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/variables/index.ErrorCorrectionPercents.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/variables/index.TypeNumber.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/modules/kanji.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/variables/kanji.stringToBytesFuncs.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/modules/plugins_border.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/classes/plugins_border.default.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/interfaces/plugins_border.TextConfig.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/interfaces/plugins_border.BorderPluginOptions.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/modules/plugins_event.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/classes/plugins_event.default.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/interfaces/plugins_event.EventPluginOptions.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/modules/plugins_font-faces.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/classes/plugins_font-faces.default.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/interfaces/plugins_font-faces.FontFace.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/modules/plugins_image-mask.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/classes/plugins_image-mask.default.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/interfaces/plugins_image-mask.ImageMaskPluginOptions.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/interfaces/plugins_image-mask.Square.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/types/plugins_image-mask.FillRule.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/variables/plugins_image-mask.imageMaskSuffix.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/modules/plugins_utils.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/interfaces/plugins_utils.BasicFigureDrawArgs.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/interfaces/plugins_utils.DrawArgs.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/interfaces/plugins_utils.RotateFigureArgs.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/interfaces/plugins_utils.SVGPadding.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/variables/plugins_utils.svgPath.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/functions/plugins_utils.numToAttr.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/functions/plugins_utils.svgAttr.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/functions/plugins_utils.rotateFigure.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/functions/plugins_utils.scalePath.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/functions/plugins_utils.parsePath.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/functions/plugins_utils.mergeShapes.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/functions/plugins_utils.extendSVG.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/modules/plugins_vcard.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/enums/plugins_vcard.AddressType.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/enums/plugins_vcard.PhoneType.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/enums/plugins_vcard.SocialType.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/classes/plugins_vcard.default.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/interfaces/plugins_vcard.Address.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/interfaces/plugins_vcard.VCardPluginOptions.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/modules/plugins_wifi.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/enums/plugins_wifi.EncryptionType.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/classes/plugins_wifi.default.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/types/plugins_wifi.WiFiPluginOptions.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/modules/resize.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/functions/resize.lanczos.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/modules/tools_browser-image-tools.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/variables/tools_browser-image-tools.browserImageTools.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/modules/tools_browser-utils.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/enums/tools_browser-utils.FileExtension.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/functions/tools_browser-utils.drawToCanvas.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/functions/tools_browser-utils.drawOnCanvas.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/functions/tools_browser-utils.download.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 	<url>
 		<loc>https://liquid-js.github.io/qr-code-styling/functions/tools_browser-utils.downloadURI.html</loc>
-		<lastmod>2026-12-17T18:16:19.954Z</lastmod>
+		<lastmod>2026-12-17T21:37:25.797Z</lastmod>
 	</url>
 </urlset>
