@@ -727,7 +727,7 @@ export class QRSVG {
         const dw = width - margin * 2
         const dh = height - margin * 2
 
-        const imageUrl = await this.imageTools.toDataURL(options.image || '')
+        const imageUrl = await this.imageTools.toDataURL(options.image || '', options.imageOptions.crossOrigin)
         this._element.appendChild(createImageElement(this.document, imageUrl, { x: dx, y: dy, width: dw, height: dh }))
     }
 

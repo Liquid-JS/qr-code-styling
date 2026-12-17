@@ -225,6 +225,8 @@ export interface Options {
          */
         margin: number
         /**
+         * CORS setting for loading the image from a link in the browser; `use-credentials` sends cookies with it
+         *
          * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLImageElement/crossOrigin)
          */
         crossOrigin?: string

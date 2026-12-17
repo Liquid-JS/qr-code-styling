@@ -9,6 +9,7 @@ require('jsdom-global')(undefined, { resources: 'usable', pretendToBeVisual: tru
 
 global.XMLSerializer = global.window.XMLSerializer
 global.DOMParser = global.window.DOMParser
+global.FileReader = global.window.FileReader
 global.atob = (data) => Buffer.from(data, 'base64').toString('binary')
 
 // Better Set inspection for failed tests

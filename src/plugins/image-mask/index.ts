@@ -51,6 +51,8 @@ export interface ImageMaskPluginOptions {
     /** See GeneratorMask.fitGradient */
     fitGradient?: boolean
     /**
+     * CORS setting for loading the image from a link in the browser; `use-credentials` sends cookies with it
+     *
      * [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLImageElement/crossOrigin)
      */
     crossOrigin?: string
@@ -185,7 +187,7 @@ export default class ImageMaskPlugin implements Plugin {
     private getImageData(options: Options): ImageData {
         const { image, crossOrigin } = this.pluginOptions
         const imageTools = options.imageTools || browserImageTools
-        const load = (): ImageData => Promise.all([imageTools.getSize(image, crossOrigin), imageTools.toDataURL(image)])
+        const load = (): ImageData => Promise.all([imageTools.getSize(image, crossOrigin), imageTools.toDataURL(image, crossOrigin)])
 
         if (typeof image == 'string')
             return cached(imageCache, JSON.stringify([crossOrigin, image]), load).catch((e: unknown) => {

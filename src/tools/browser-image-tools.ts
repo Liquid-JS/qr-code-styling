@@ -1,5 +1,6 @@
 export const browserImageTools = {
-    toDataURL: (url: string | Buffer | Blob): Promise<string> => {
+    /** Load the image as a data URL; with `crossOrigin` `use-credentials`, a link is fetched with credentials */
+    toDataURL: (url: string | Buffer | Blob, crossOrigin?: string): Promise<string> => {
         if (typeof url == 'string' && url.startsWith('data:')) return Promise.resolve(url)
         return new Promise((resolve, reject) => {
             if (typeof url == 'string') {
@@ -13,6 +14,7 @@ export const browserImageTools = {
                 }
                 xhr.onerror = xhr.onabort = xhr.ontimeout = reject
                 xhr.open('GET', url, true)
+                xhr.withCredentials = crossOrigin == 'use-credentials'
                 xhr.responseType = 'blob'
                 xhr.send()
             } else {
@@ -27,7 +29,7 @@ export const browserImageTools = {
     getSize: (src: string | Blob | Buffer, crossOrigin?: string): Promise<{ width: number, height: number }> => new Promise((resolve, reject) => {
         const image = new Image()
 
-        if (crossOrigin === 'string') {
+        if (typeof crossOrigin == 'string') {
             image.crossOrigin = crossOrigin
         }
 
