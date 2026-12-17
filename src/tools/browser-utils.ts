@@ -11,11 +11,24 @@ export enum FileExtension {
     webp = 'webp'
 }
 
+function createCanvas(width: number, height: number): HTMLCanvasElement | OffscreenCanvas {
+    try {
+        return new OffscreenCanvas(width, height)
+    } catch (_) {
+        // Fallback to regular canvas element
+        const canvas = document.createElement('canvas')
+        canvas.width = width
+        canvas.height = height
+        return canvas
+    }
+}
+
 /**
- * Draw the code at least twice as large as it fits within `width` × `height` pixels, keeping its proportions, so it
- * comes out clean once scaled down to `width` × `height` of `size`; `x` and `y` centre it in the area.
+ * Draw the code `scale` times as large as it fits within `width` × `height` pixels or more, keeping its proportions,
+ * so it comes out clean once scaled down to `width` × `height` of `size`; `x` and `y` centre it in the area. Its
+ * longer side stays within `maxSide` pixels where that's still larger than `size`.
  */
-async function drawLarge(xml: string | undefined, width: number, height: number) {
+async function drawLarge(xml: string | undefined, width: number, height: number, scale: number, maxSide = Infinity) {
     const match = xml?.match(/viewBox="([^"]+)"/i)
     if (!xml || !match) return
     const viewBox = match[1].split(/\s+/g).map(parseFloat)
@@ -24,7 +37,7 @@ async function drawLarge(xml: string | undefined, width: number, height: number)
     const size = { width: Math.max(1, Math.round(viewBox[2] * fit)), height: Math.max(1, Math.round(viewBox[3] * fit)) }
 
     // Ensure pixel-perfect rendering of SVG to avoid artefact, then downscale to requested size
-    const aaFactor = Math.ceil(2 * fit)
+    const aaFactor = Math.max(Math.ceil(fit), Math.min(Math.ceil(scale * fit), Math.floor(maxSide / Math.max(viewBox[2], viewBox[3]))))
     const [x, y, w, h] = viewBox.map(v => v * aaFactor)
     const dx = ((x % 1) + 1) % 1
     const dy = ((y % 1) + 1) % 1
@@ -44,15 +57,7 @@ async function drawLarge(xml: string | undefined, width: number, height: number)
         image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(source)
     })
 
-    let aaCanvas: HTMLCanvasElement | OffscreenCanvas
-    try {
-        aaCanvas = new OffscreenCanvas(Math.ceil(w + dx + 2), Math.ceil(h + dy + 2))
-    } catch (_) {
-        // Fallback to regular canvas element
-        aaCanvas = document.createElement('canvas')
-        aaCanvas.width = Math.ceil(w + dx + 2)
-        aaCanvas.height = Math.ceil(h + dy + 2)
-    }
+    const aaCanvas = createCanvas(Math.ceil(w + dx + 2), Math.ceil(h + dy + 2))
     const ctx = aaCanvas.getContext('2d')
     if (!ctx) return
     ctx.drawImage(image, dx + 1, dy + 1, w, h)
@@ -69,7 +74,7 @@ async function drawLarge(xml: string | undefined, width: number, height: number)
  * Draw the code to fit within `width` × `height` pixels, scaled down with `resize`; `x` and `y` centre it in the area
  */
 async function drawCode(xml: string | undefined, width: number, height: number, resize: Resize) {
-    const code = await drawLarge(xml, width, height)
+    const code = await drawLarge(xml, width, height, 2)
     if (!code) return
     const { canvas, ctx, size, x, y } = code
     return { data: await resize(ctx.getImageData(0, 0, canvas.width, canvas.height), size.width, size.height), x, y }
@@ -99,7 +104,7 @@ export function drawToCanvas(
 
 /**
  * Draw the code on a canvas, replacing what's on it. The code fills the canvas (centred, keeping its proportions)
- * and is drawn at least twice as large, then scaled down, so its edges stay clean.
+ * and is drawn larger, then scaled down, so its edges stay clean.
  *
  * This is the way to show a code on a page. Inserting the SVG (`append`) suits demos and debugging, but the SVG's
  * ids and style sheets then share the page with everything else on it, including other codes.
@@ -112,10 +117,10 @@ export function drawToCanvas(
  * await browserUtils.drawOnCanvas(qrCode, canvas)
  * ```
  *
- * Unless `resize` is given, the browser scales the drawing down, which is quick. For the quality of raster downloads,
- * pass `lanczos` from `@liquid-js/qr-code-styling/resize`; for a large canvas that takes a moment, e.g. about a tenth
- * of a second for 840 × 840 pixels on a laptop and longer on a phone. To keep the page responsive meanwhile, run it
- * in a worker:
+ * Unless `resize` is given, the browser scales a drawing four times as large down in halves, which is quick. For the
+ * quality of raster downloads, pass `lanczos` from `@liquid-js/qr-code-styling/resize`; for a large canvas that takes
+ * a moment, e.g. about a tenth of a second for 840 × 840 pixels on a laptop and longer on a phone. To keep the page
+ * responsive meanwhile, run it in a worker:
  *
  * ```js
  * // resize-worker.js
@@ -150,12 +155,20 @@ export async function drawOnCanvas(
         ctx.clearRect(0, 0, canvas.width, canvas.height)
         ctx.putImageData(code.data, code.x, code.y)
     } else {
-        const code = await drawLarge(xml, canvas.width, canvas.height)
+        // Browsers scale a canvas down by blending neighbouring pixels only, so a step of more than half skips some
+        // and breaks fine lines up; iOS draws canvases of up to 4096 × 4096 pixels.
+        const code = await drawLarge(xml, canvas.width, canvas.height, 4, 4000)
         if (!code) return
+        let drawing = code.canvas
+        while (drawing.width >= 2 * code.size.width) {
+            const half = createCanvas(Math.round(drawing.width / 2), Math.round(drawing.height / 2))
+            half.getContext('2d')?.drawImage(drawing, 0, 0, half.width, half.height)
+            drawing = half
+        }
         ctx.clearRect(0, 0, canvas.width, canvas.height)
         ctx.imageSmoothingEnabled = true
         ctx.imageSmoothingQuality = 'high'
-        ctx.drawImage(code.canvas, code.x, code.y, code.size.width, code.size.height)
+        ctx.drawImage(drawing, code.x, code.y, code.size.width, code.size.height)
     }
 }
 
