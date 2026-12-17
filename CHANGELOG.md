@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [5.7.0-8](https://github.com/Liquid-JS/qr-code-styling/compare/v5.7.0-7...v5.7.0-8) (2026-12-17)
+
+### Features
+
+* let drawOnCanvas scale with the browser unless given a resize function ([df3cc19](https://github.com/Liquid-JS/qr-code-styling/commit/df3cc1926b741e027536d9b2833271b027b71418))
+
+### Bug Fixes
+
+* keep scaled-down codes' edges from turning grey next to transparency ([6e81b93](https://github.com/Liquid-JS/qr-code-styling/commit/6e81b933ca6e80f5885b02101050274e3c858bf0))
+
 ## [5.7.0-7](https://github.com/Liquid-JS/qr-code-styling/compare/v5.7.0-6...v5.7.0-7) (2026-12-17)
 
 ### Performance Improvements
