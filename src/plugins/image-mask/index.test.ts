@@ -46,6 +46,16 @@ export class ImageMaskPluginTest {
         expect(largest).to.be.greaterThan(new ImageMaskPlugin({ image, path: heart, sizeTolerance: 0.1 }).getSquare().size)
     }
 
+    @test('Fit the largest square in its spot, not a slightly smaller one beside it')
+    sameSpot() {
+        // A smaller square within the tolerance can slide against the heart's side, but covers nearly the same spot
+        const heart = 'M 256 464 C 120 360 32 270 32 158 A 114 114 0 0 1 256 128 A 114 114 0 0 1 480 158 C 480 270 392 360 256 464 Z'
+        const largest = new ImageMaskPlugin({ image, path: heart, sizeTolerance: 0 }).getSquare()
+        const square = new ImageMaskPlugin({ image, path: heart }).getSquare()
+        expect(square.size).to.be.closeTo(largest.size, 0.5)
+        expect(square.x + square.size / 2).to.be.closeTo(256, 1)
+    }
+
     @test('Handle overlapping subpaths according to the fill rule')
     overlaps() {
         // nonzero fills the union, evenodd cuts the overlap out

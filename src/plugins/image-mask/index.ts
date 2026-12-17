@@ -30,8 +30,9 @@ export interface ImageMaskPluginOptions {
      */
     fillRule?: FillRule
     /**
-     * Prefer squares up to this fraction smaller than the largest one if they touch the edge of the area
-     * more, or are closer to its center
+     * Prefer squares up to this fraction smaller than the largest one, in another part of the area, if they touch the
+     * edge of the area more, or are closer to its center; a square covering nearly the same spot as a larger one
+     * gives way to it
      *
      * @default 0.02
      */

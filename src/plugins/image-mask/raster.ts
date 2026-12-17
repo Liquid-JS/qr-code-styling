@@ -370,9 +370,31 @@ export function squareFits({ x0, y0, cell, cols, rows, data }: AreaWindow, x: nu
     return true
 }
 
+/** How much of a smaller square a larger one covers for the two to be one spot, as a fraction of its area */
+const SAME_SPOT = 0.9
+
+interface Candidate {
+    /** Bottom-right cell */
+    i: number
+    j: number
+    size: number
+    /** Filled cells along the outside of its sides: the fewer, the more it touches the edge */
+    edge: number
+    /** Distance from the centre of its connected area */
+    dist: number
+}
+
+/** Cells two squares share */
+function overlap(a: Candidate, b: Candidate) {
+    const across = Math.min(a.i, b.i) + 1 - Math.max(a.i + 1 - a.size, b.i + 1 - b.size)
+    const down = Math.min(a.j, b.j) + 1 - Math.max(a.j + 1 - a.size, b.j + 1 - b.size)
+    return Math.max(0, across) * Math.max(0, down)
+}
+
 /**
- * Largest square inside the filled area; among squares within the tolerance of the largest, prefer those
- * touching the edge the most, then the one closest to the center of its connected area
+ * Largest square inside the filled area. Squares within the tolerance of the largest are alternatives in other parts
+ * of the area; among those, prefer the one touching the edge the most, then the one closest to the center of its
+ * connected area. Squares that cover nearly the same spot aren't: the largest of them stands for that spot.
  *
  * @param resolution Sampling cells along the longer side of the area
  * @param noise Gaps and edge irregularities smaller than this fraction of the area size are ignored
@@ -413,7 +435,7 @@ export function analyzeArea(polygons: Point[][], rule: FillRule, resolution = 20
 
     const { labels, centers } = labelAreas(grid)
     const threshold = max * (1 - tolerance)
-    let best: { i: number, j: number, size: number, edge: number, dist: number } | undefined
+    const candidates = new Array<Candidate>()
     for (let i = 0; i < cols; i++)
         for (let j = 0; j < rows; j++) {
             const idx = i * rows + j
@@ -424,26 +446,30 @@ export function analyzeArea(polygons: Point[][], rule: FillRule, resolution = 20
             const edge = alongRow(j0 - 1, i0, i + 1) + alongRow(j + 1, i0, i + 1) + alongColumn(i0 - 1, j0, j + 1) + alongColumn(i + 1, j0, j + 1)
             const [centerX, centerY] = centers[labels[idx]]
             const dist = Math.hypot(i + 1 - size / 2 - centerX, j + 1 - size / 2 - centerY)
-            if (
-                !best ||
-                edge < best.edge ||
-                (edge == best.edge && (dist < best.dist || (dist == best.dist && size > best.size)))
-            )
-                best = { i, j, size, edge, dist }
+            candidates.push({ i, j, size, edge, dist })
         }
 
+    // Each spot is represented by its largest square, the first in this order to cover it
+    const preference = (a: Candidate, b: Candidate) => a.edge - b.edge || a.dist - b.dist || b.size - a.size
+    candidates.sort((a, b) => b.size - a.size || preference(a, b))
+    const spots = new Array<Candidate>()
+    for (const candidate of candidates)
+        if (!spots.some(spot => overlap(spot, candidate) >= SAME_SPOT * candidate.size * candidate.size))
+            spots.push(candidate)
+    const best = spots.reduce((a, b) => (preference(b, a) < 0 ? b : a))
+
     const square = {
-        x: minX + (best!.i + 1 - best!.size) * cell,
-        y: minY + (best!.j + 1 - best!.size) * cell,
-        size: best!.size * cell
+        x: minX + (best.i + 1 - best.size) * cell,
+        y: minY + (best.j + 1 - best.size) * cell,
+        size: best.size * cell
     }
 
     // Window of 10% around the square
-    const pad = Math.ceil(best!.size * 0.1)
-    const wi0 = Math.max(0, best!.i + 1 - best!.size - pad)
-    const wj0 = Math.max(0, best!.j + 1 - best!.size - pad)
-    const wi1 = Math.min(cols, best!.i + 1 + pad)
-    const wj1 = Math.min(rows, best!.j + 1 + pad)
+    const pad = Math.ceil(best.size * 0.1)
+    const wi0 = Math.max(0, best.i + 1 - best.size - pad)
+    const wj0 = Math.max(0, best.j + 1 - best.size - pad)
+    const wi1 = Math.min(cols, best.i + 1 + pad)
+    const wj1 = Math.min(rows, best.j + 1 + pad)
     const wcols = wi1 - wi0
     const wrows = wj1 - wj0
     const wdata = new Uint8Array(wcols * wrows)
