@@ -4,28 +4,40 @@
 [![npm](https://img.shields.io/npm/dm/@liquid-js/qr-code-styling.svg)](https://www.npmjs.com/package/@liquid-js/qr-code-styling)
 [![scope](https://img.shields.io/npm/v/@liquid-js/qr-code-styling.svg)](https://www.npmjs.com/package/@liquid-js/qr-code-styling)
 
-JavaScript library for styled QR codes in the browser and Node.js: dot and corner shapes, colours, gradients, logos and plugins.
+Styled QR codes as SVG, PNG or canvas in the browser and Node.js: dot and corner shapes, gradients, logos, borders, image masks, and Wi-Fi, vCard and calendar plugins.
 
-Design a code in the [QRky generator](https://qrky.to/generator/) and use its config with this library.
+**[Docs](https://qrky.to/docs/qr-styling/quickstart/)** · **[Generator](https://qrky.to/generator/link/)** · **[API reference](https://liquid-js.github.io/qr-code-styling/)** · **[CLI](https://qrky.to/docs/qr-styling-cli/quickstart/)**
 
-> 🌟 Check out [QR Code Styling CLI](https://qrky.to/docs/qr-styling-cli/quickstart/) if you're looking to automate your QR generation process
-
-## Examples
-
-<p float="left">
-<img style="display:inline-block" src="https://raw.githubusercontent.com/Liquid-JS/qr-code-styling/master/src/assets/facebook.png" width="240" />
-<img style="display:inline-block" src="https://raw.githubusercontent.com/Liquid-JS/qr-code-styling/master/src/assets/qr-styling.png" width="240" />
-<img style="display:inline-block" src="https://raw.githubusercontent.com/Liquid-JS/qr-code-styling/master/src/assets/telegram.png" width="240" />
+<p>
+<a href="https://qrky.to/generator/link/"><img src="https://raw.githubusercontent.com/Liquid-JS/qr-code-styling/master/.github/assets/example-border.png" width="200" alt="A round code in a purple-to-blue gradient, with a border reading Make your QR codes pop with QRky.to" /></a>
+<a href="https://qrky.to/generator/link/"><img src="https://raw.githubusercontent.com/Liquid-JS/qr-code-styling/master/.github/assets/example-background.png" width="200" alt="A round code with soft dots over a background image" /></a>
+<a href="https://qrky.to/generator/link/"><img src="https://raw.githubusercontent.com/Liquid-JS/qr-code-styling/master/.github/assets/example-image-mask.png" width="200" alt="A code filling a pink heart, drawn with the image mask plugin" /></a>
+<a href="https://qrky.to/generator/link/"><img src="https://raw.githubusercontent.com/Liquid-JS/qr-code-styling/master/.github/assets/example-overlay.png" width="200" alt="A blue code with circuit corners and a logo over it" /></a>
 </p>
+
+Every code above was drawn by this library, and each one opens [qrky.to](https://qrky.to/).
 
 ## Installation
 
     npm install @liquid-js/qr-code-styling
 
-## Documentation
+## Features
 
-- [QR Code Styling docs](https://qrky.to/docs/qr-styling/quickstart/): installation, customisation, logos, plugins and Node.js
-- [API reference](https://liquid-js.github.io/qr-code-styling/): every option, type and plugin
+- **Shapes**: 25 dot shapes, corner square and corner dot shapes, and square or round codes.
+- **Colours**: solid colours or linear and radial gradients for the dots, corners and background.
+- **Logos and images**: in the centre, behind the code, or over it.
+- **Borders**: frames with rounded corners and text along them, with their fonts embedded.
+- **Image masks**: fill a shape or a logo with the code.
+- **Data plugins**: Wi-Fi networks, vCard contacts and calendar events, ready to scan.
+- **Your own shapes**: plugins that draw dots and corners with SVG.
+- **Output**: SVG that opens in design tools, PNG, JPEG and WebP downloads, or a canvas; SVG on Node.js.
+- **TypeScript**: typed options, and the same import in the browser and on Node.js.
+
+## Design it visually
+
+<a href="https://qrky.to/"><img src="https://raw.githubusercontent.com/Liquid-JS/qr-code-styling/master/.github/assets/banner.png" width="100%" alt="Design your QR code at qrky.to: the free generator built on this library, with no sign-up, SVG and PNG downloads, and the options to use in your code" /></a>
+
+Design a code in the [QRky generator](https://qrky.to/generator/link/) and copy its **JSON config** into your code. Plugins are listed there by entry point; create them with `new`, as in [Plugins](#plugins). To make many codes in one design, e.g. in CI or for print, use [QR Code Styling CLI](https://qrky.to/docs/qr-styling-cli/quickstart/) with the generator's **CLI config**.
 
 ## Usage
 
@@ -48,19 +60,29 @@ Design a code in the [QRky generator](https://qrky.to/generator/) and use its co
         import { QRCodeStyling, browserUtils } from 'https://unpkg.com/@liquid-js/qr-code-styling/lib/qr-code-styling.js'
 
         const qrCode = new QRCodeStyling({
-            data: 'https://www.facebook.com/',
-            image: 'https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg',
+            data: 'https://www.example.com/',
+            image: './logo.svg',
+            shape: 'circle',
             dotsOptions: {
-                color: '#4267b2',
-                type: 'rounded',
-                size: 10
+                type: 'soft',
+                gradient: {
+                    type: 'linear',
+                    rotation: Math.PI / 4,
+                    colorStops: [
+                        { offset: 0, color: '#a855f7' },
+                        { offset: 1, color: '#29c6fa' }
+                    ]
+                }
+            },
+            cornersSquareOptions: {
+                type: 'extra-rounded'
             },
             backgroundOptions: {
-                color: '#e9ebee',
-                margin: 1
+                color: '#ffffff',
+                margin: 3,
+                round: 1
             },
             imageOptions: {
-                crossOrigin: 'anonymous',
                 margin: 1,
                 imageSize: 0.5
             }
@@ -77,11 +99,47 @@ Design a code in the [QRky generator](https://qrky.to/generator/) and use its co
 </html>
 ```
 
-### Plugins <img align="right" src="https://raw.githubusercontent.com/Liquid-JS/qr-code-styling/master/src/assets/border.png" width="240" />
+### Plugins
 
-Version `5.0.0` of the library introduces plugin support to replace the now-deprecated `QRCodeStyling.extension`, with the ability to customize the shape of dots and corners. Existing extensions can still be applied as `plugins: [{ postProcess: extensionFn }]`.
+Plugins are default exports of their own entry points, passed as instances in the `plugins` option. Several plugins, or several instances of one, can be combined.
 
-While the old API only supports a single extension, it is now possible to apply multiple plugins or even multiple instances of a single plugin. For example, to create a QR code with a complex border:
+#### Data plugins
+
+Data plugins fill in the code's data, so a scan joins a network, saves a contact or adds an event:
+
+```ts
+import WiFiPlugin from '@liquid-js/qr-code-styling/wifi-plugin'
+import VCardPlugin from '@liquid-js/qr-code-styling/vcard-plugin'
+import EventPlugin from '@liquid-js/qr-code-styling/event-plugin'
+
+const wifi = new QRCodeStyling({
+    plugins: [new WiFiPlugin({ ssid: 'Guest', password: 'SuperSecret123', encryption: 'WPA' })]
+})
+
+const contact = new QRCodeStyling({
+    plugins: [new VCardPlugin({
+        fullName: 'Jane Smith',
+        company: 'Example Ltd',
+        email: [{ type: 'work', value: 'jane.smith@example.com' }],
+        phone: [{ type: 'cell', value: '+1 555 0100' }]
+    })]
+})
+
+const meetup = new QRCodeStyling({
+    plugins: [new EventPlugin({
+        summary: 'Design meetup',
+        start: '2027-03-04T18:00:00Z',
+        end: '2027-03-04T20:00:00Z',
+        location: 'Example Hall, London'
+    })]
+})
+```
+
+On Node.js, the event plugin needs `ical-generator`, and the vCard plugin `vcards-js` and `vcf`.
+
+#### Borders <img align="right" src="https://raw.githubusercontent.com/Liquid-JS/qr-code-styling/master/src/assets/border.png" width="240" alt="A code with two borders, the outer one reading Scan the QR code" />
+
+`BorderPlugin` draws a frame around the code, with text along it. To create a QR code with a complex border:
 
 ```ts
 import BorderPlugin from '@liquid-js/qr-code-styling/border-plugin'
@@ -112,7 +170,7 @@ const qrCode = new QRCodeStyling({
         }),
         /**
          * Embed fonts used with BorderPlugin
-         * 
+         *
          * Not needed when using standard or local fonts, but recommended for portability and consistency; use
          * subsetting if possible to reduce the generated file size.
          */
@@ -137,7 +195,7 @@ const qrCode = new QRCodeStyling({
         new ImageMaskPlugin({
             image: 'https://example.com/heart.png',
             // Area to fill with QR code segments, in the image coordinate space
-            path: 'M 256 464 C 120 360 32 280 32 176 A 112 112 0 0 1 256 128 A 112 112 0 0 1 480 176 C 480 280 392 360 256 464 Z',
+            path: 'M 256 464 C 120 360 32 270 32 158 A 114 114 0 0 1 256 128 A 114 114 0 0 1 480 158 C 480 270 392 360 256 464 Z',
             fillRule: 'nonzero'
         })
     ]
@@ -145,14 +203,16 @@ const qrCode = new QRCodeStyling({
 })
 ```
 
-Background and border options are ignored, as the image defines the size of the output.
+Background and border options are ignored, as the image defines the size of the output. Leave an even gap between the path and the shape's edge in the image, so the code doesn't run into it.
 
-#### Plugin development
+See [Image mask](https://qrky.to/docs/qr-styling/image-mask/) for every option, four samples, and what keeps the code scannable.
+
+#### Your own shapes
 
 A simple plugin example to customize QR code dots:
 
 ```ts
-import { svgAttr, DrawArgs } from '@liquid-js/qr-code-styling/plugin-utils'
+import { svgPath, type DrawArgs } from '@liquid-js/qr-code-styling/plugin-utils'
 
 const qrCode = new QRCodeStyling({
     plugins: [
@@ -160,20 +220,20 @@ const qrCode = new QRCodeStyling({
             drawDot: (args: DrawArgs): SVGElement | undefined => {
                 const { size, x, y, document } = args
 
-                const element = document.createElementNS('http://www.w3.org/2000/svg', 'path')                
+                const element = document.createElementNS('http://www.w3.org/2000/svg', 'path')
                 // Insert your own SVG path definition, or implement neighbour-aware logic through args.getNeighbor()
                 element.setAttribute(
                     'd',
-                    svgAttr`M ${x} ${y + (size - size) / 2}
-                  v ${size}
-                  h ${size / 2}
-                  a ${size / 2} ${size / 2} 0 0 0 0 ${-size}
-                  z`
+                    svgPath`M ${x} ${y}
+                        v ${size}
+                        h ${size / 2}
+                        a ${size / 2} ${size / 2} 0 0 0 0 ${-size}
+                        z`
                 )
 
                 return element
             }
-        },
+        }
     ]
     // ...other options
 })
@@ -198,8 +258,8 @@ import PDFDocument from 'pdfkit'
 import SVGtoPDF from 'svg-to-pdfkit'
 
 const qrCode = new QRCodeStyling({
-    data: 'https://www.facebook.com/',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg',
+    data: 'https://www.example.com/',
+    image: 'https://qrky.to/favicon.png',
     dotsOptions: {
         color: '#4267b2',
         type: 'rounded',
@@ -210,7 +270,6 @@ const qrCode = new QRCodeStyling({
         margin: 1
     },
     imageOptions: {
-        crossOrigin: 'anonymous',
         margin: 1,
         imageSize: 0.5
     }
@@ -238,9 +297,10 @@ await writeFile('qr.pdf', buffer)
 
 ### Kanji support
 
-For Kanji mode to work, import `stringToBytesFuncs` from `@liquid-js/qr-code-styling/kanji` and inclue it with config.
+For Kanji mode to work, import `stringToBytesFuncs` from `@liquid-js/qr-code-styling/kanji` and include it with the config.
 
 ```js
+import { Mode, QRCodeStyling } from '@liquid-js/qr-code-styling'
 import { stringToBytesFuncs } from '@liquid-js/qr-code-styling/kanji'
 
 const qrCode = new QRCodeStyling({
@@ -252,6 +312,10 @@ const qrCode = new QRCodeStyling({
     // ...other options
 })
 ```
+
+### Upgrading from extensions
+
+Before version `5.0.0`, the library supported a single `postProcess` hook through `applyExtension`. Existing extensions still work as `plugins: [{ postProcess: extensionFn }]`.
 
 ## License
 

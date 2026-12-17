@@ -1,6 +1,6 @@
 {
     "projectTitle": "QR Code Styling (@liquid-js/qr-code-styling)",
-    "description": "Styled QR codes in the browser and Node.js: dot and corner shapes, colours, gradients, logos and plugins for WiFi, vCard and calendar data, borders and custom shapes. Guides: https://qrky.to/docs/qr-styling/quickstart/",
+    "description": "Styled QR codes in the browser and Node.js: dot and corner shapes, colours, gradients, logos and plugins for Wi-Fi, vCard and calendar data, borders, image masks and custom shapes. Guides: https://qrky.to/docs/qr-styling/quickstart/",
     "folders": ["src"],
     "excludeFolders": ["src/assets"],
     "rules": [
