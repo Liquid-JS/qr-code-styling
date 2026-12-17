@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [5.7.0-9](https://github.com/Liquid-JS/qr-code-styling/compare/v5.7.0-8...v5.7.0-9) (2026-12-17)
+
+### Bug Fixes
+
+* keep drawOnCanvas's edges and fine lines smooth when the browser scales ([28a8c90](https://github.com/Liquid-JS/qr-code-styling/commit/28a8c90f8d11a715413480594ff648b18f3b368f))
+
 ## [5.7.0-8](https://github.com/Liquid-JS/qr-code-styling/compare/v5.7.0-7...v5.7.0-8) (2026-12-17)
 
 ### Features
