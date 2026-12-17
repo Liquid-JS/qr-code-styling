@@ -53,7 +53,7 @@ Design a code in the [QRky generator](https://qrky.to/generator/link/) and copy 
 </head>
 
 <body>
-    <div id="canvas"></div>
+    <canvas id="code" style="width: 300px; height: 300px"></canvas>
     <button type="button"
         id="dl">Download</button>
     <script type="module">
@@ -88,7 +88,11 @@ Design a code in the [QRky generator](https://qrky.to/generator/link/) and copy 
             }
         })
 
-        qrCode.append(document.getElementById('canvas'))
+        // In device pixels, so the code stays sharp
+        const canvas = document.getElementById('code')
+        canvas.width = canvas.clientWidth * devicePixelRatio
+        canvas.height = canvas.clientHeight * devicePixelRatio
+        browserUtils.drawOnCanvas(qrCode, canvas)
 
         document.getElementById('dl').addEventListener('click', () => {
             browserUtils.download(qrCode, { extension: 'png' }, { width: 1200, height: 1200 })
@@ -98,6 +102,10 @@ Design a code in the [QRky generator](https://qrky.to/generator/link/) and copy 
 
 </html>
 ```
+
+`drawOnCanvas` draws the code larger and scales it down, the same way PNG, JPEG and WebP downloads are made, so edges come out clean. Call it again after `qrCode.update(...)`.
+
+`qrCode.append(element)` inserts the SVG into the page instead, and updates it with the code. It suits demos and debugging: the SVG's ids and style sheets then share the page with everything else on it, including other codes.
 
 ### Plugins
 

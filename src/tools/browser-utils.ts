@@ -84,6 +84,29 @@ export function drawToCanvas(
     return { canvas, canvasDrawingPromise }
 }
 
+/**
+ * Draw the code on a canvas, replacing what's on it. The code fills the canvas (centred, keeping its proportions)
+ * and is drawn at least twice as large, then scaled down, as for raster downloads, so its edges stay clean.
+ *
+ * This is the way to show a code on a page. Inserting the SVG (`append`) suits demos and debugging, but the SVG's
+ * ids and style sheets then share the page with everything else on it, including other codes.
+ *
+ * Size the canvas in device pixels for a sharp image:
+ *
+ * ```js
+ * canvas.width = canvas.clientWidth * devicePixelRatio
+ * canvas.height = canvas.clientHeight * devicePixelRatio
+ * await browserUtils.drawOnCanvas(qrCode, canvas)
+ * ```
+ */
+export async function drawOnCanvas(qrCode: QRCodeStyling, canvas: HTMLCanvasElement | OffscreenCanvas): Promise<void> {
+    const code = await drawCode(qrCode, canvas.width, canvas.height)
+    const ctx = canvas.getContext('2d')
+    if (!code || !ctx) return
+    ctx.clearRect(0, 0, canvas.width, canvas.height)
+    ctx.putImageData(code.data, code.x, code.y)
+}
+
 export async function download(
     qrCode: QRCodeStyling,
     downloadOptions?: { name?: string, extension: `${FileExtension}` },
