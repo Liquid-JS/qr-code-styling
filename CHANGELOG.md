@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [5.7.0-6](https://github.com/Liquid-JS/qr-code-styling/compare/v5.7.0-5...v5.7.0-6) (2026-12-17)
+
+### Documentation
+
+* describe the library by what it draws, with examples, a banner and a social preview ([51b9ada](https://github.com/Liquid-JS/qr-code-styling/commit/51b9ada0c28d8a00a5be714aee84f12f96ff8b18))
+* list every plugin and kanji in the API reference, with a sitemap ([e246ec5](https://github.com/Liquid-JS/qr-code-styling/commit/e246ec539a020fd33bd5a21456d676e60026f757))
+
+### Features
+
+* draw a code on a canvas of your own, the recommended way to show it on a page ([cf4c72a](https://github.com/Liquid-JS/qr-code-styling/commit/cf4c72a2e4c79ba042dbf62dc4ead421a6931611))
+
+### Bug Fixes
+
+* apply crossOrigin when loading an image in the browser ([a343bb6](https://github.com/Liquid-JS/qr-code-styling/commit/a343bb658cb50200dc6ce1ad12bdaf9799e9bfa4))
+* draw text outside Latin-1 in raster downloads, and keep the code's proportions ([bcdcb67](https://github.com/Liquid-JS/qr-code-styling/commit/bcdcb674c608ab9406e75b89fec7f886d0eb4c44))
+* export the image mask's FillRule and Square types ([142ed48](https://github.com/Liquid-JS/qr-code-styling/commit/142ed48617b7c0b7556a944a21637870a83ad9fc))
+* keep an SVG logo's ids, classes and style rules to itself ([31e95c3](https://github.com/Liquid-JS/qr-code-styling/commit/31e95c3981fd0877cc3fcdb32c18d4bd822aa34a))
+* keep an SVG mask image's ids, classes and style rules to itself ([ead98db](https://github.com/Liquid-JS/qr-code-styling/commit/ead98dbd1d89c9d809d351de307baec709ac9510))
+* place an image mask's SVG image by its viewBox ([1993574](https://github.com/Liquid-JS/qr-code-styling/commit/1993574204fd61889513d951584f9e1d366289ce))
+
 ## [5.7.0-5](https://github.com/Liquid-JS/qr-code-styling/compare/v5.7.0-4...v5.7.0-5) (2026-12-11)
 
 ### Documentation
