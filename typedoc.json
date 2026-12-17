@@ -5,12 +5,19 @@
         "./src/tools/browser-utils.ts",
         "./src/tools/browser-image-tools.ts",
         "./src/plugins/utils.ts",
-        "./src/plugins/border.ts"
+        "./src/plugins/border.ts",
+        "./src/plugins/image-mask/index.ts",
+        "./src/plugins/font-faces.ts",
+        "./src/plugins/wifi.ts",
+        "./src/plugins/vcard.ts",
+        "./src/plugins/event.ts",
+        "./src/kanji.ts"
     ],
     "out": "docs",
+    "hostedBaseUrl": "https://liquid-js.github.io/qr-code-styling/",
     "navigationLinks": {
         "Guides": "https://qrky.to/docs/qr-styling/quickstart/",
-        "Generator": "https://qrky.to/generator/"
+        "Generator": "https://qrky.to/generator/link/"
     },
     "sort": [
         "kind",
