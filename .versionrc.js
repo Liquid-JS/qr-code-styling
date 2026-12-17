@@ -18,6 +18,10 @@ const types = {
 const groupRank = ({ title }) => title ? ['Features', 'Bug Fixes'].indexOf(title) : -2
 
 export default {
+    // Format the changelog it writes before it's committed
+    scripts: {
+        postchangelog: 'yarn lint:md'
+    },
     writerOpts: {
         commitGroupsSort: (a, b) => groupRank(a) - groupRank(b),
         // The writer passes a read-only commit: return the changed fields, which it applies to a copy

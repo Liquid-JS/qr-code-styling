@@ -26,6 +26,9 @@
     "[toml]": {
         "editor.tabSize": 2
     },
+    "[markdown]": {
+        "editor.defaultFormatter": "HitkoDev.vscode-remark-hugo"
+    },
     "stylelint.validate": [
         "css",
         "less",
