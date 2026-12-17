@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [5.7.0-10](https://github.com/Liquid-JS/qr-code-styling/compare/v5.7.0-9...v5.7.0-10) (2026-12-17)
+
+### Features
+
+* draw on a canvas as qrky.to did, and let downloads scale with a function of your own ([3478665](https://github.com/Liquid-JS/qr-code-styling/commit/34786659a157b21c409dbab0c3e915b925190fdc))
+
 ## [5.7.0-9](https://github.com/Liquid-JS/qr-code-styling/compare/v5.7.0-8...v5.7.0-9) (2026-12-17)
 
 ### Bug Fixes
