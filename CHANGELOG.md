@@ -2,6 +2,58 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [5.7.0](https://github.com/Liquid-JS/qr-code-styling/compare/v5.6.1...v5.7.0) (2026-12-17)
+
+### Build System
+
+* format the markdown with remark-hugo-lint ([d3eeaa3](https://github.com/Liquid-JS/qr-code-styling/commit/d3eeaa3431d5eeb5f12afb426e8750e2db3a1286))
+* leave the generated changelogs out of lint:md ([b027371](https://github.com/Liquid-JS/qr-code-styling/commit/b027371354a9c6bab96b3f4f7ae5ca4cde32b3ec))
+
+### Documentation
+
+* add context7.json for coding assistants ([b0df8cd](https://github.com/Liquid-JS/qr-code-styling/commit/b0df8cdcdbda826cc0bfd9e8cfd9da4dda263f41))
+* describe the library by what it draws, with examples, a banner and a social preview ([51b9ada](https://github.com/Liquid-JS/qr-code-styling/commit/51b9ada0c28d8a00a5be714aee84f12f96ff8b18))
+* fit the README's examples in one row on npm, and keep the border picture off its code ([c39958f](https://github.com/Liquid-JS/qr-code-styling/commit/c39958f322fd93a02dce762c48e15eb525e8fcbe))
+* list every plugin and kanji in the API reference, with a sitemap ([e246ec5](https://github.com/Liquid-JS/qr-code-styling/commit/e246ec539a020fd33bd5a21456d676e60026f757))
+* point to the guides on qrky.to ([3ea26f9](https://github.com/Liquid-JS/qr-code-styling/commit/3ea26f9cb75a1bc36e35e3bde3afb300916231d3))
+* redraw the banner and social preview with the wider mask gap and the larger squares ([f689cc8](https://github.com/Liquid-JS/qr-code-styling/commit/f689cc8e51ec88e291f10537238759015dfd42b0))
+* redraw the image mask example with a wider gap and the larger square ([c3ae2e9](https://github.com/Liquid-JS/qr-code-styling/commit/c3ae2e9abaaf98b1553b10e0e80dbe6a2854a33c))
+
+### Performance Improvements
+
+* scale raster downloads and canvas drawings down about 1.4 times as fast ([6971c4d](https://github.com/Liquid-JS/qr-code-styling/commit/6971c4d00056e83ab03c4fe4ce88903c82a2555b))
+
+### Features
+
+* combine paths to reduce rendering load ([a6ada01](https://github.com/Liquid-JS/qr-code-styling/commit/a6ada015bea837caf58bc9cf85f64e2ec09e0255))
+* draw a code on a canvas of your own, the recommended way to show it on a page ([cf4c72a](https://github.com/Liquid-JS/qr-code-styling/commit/cf4c72a2e4c79ba042dbf62dc4ead421a6931611))
+* draw a code's SVG on a canvas too, e.g. one already made ([c4859c9](https://github.com/Liquid-JS/qr-code-styling/commit/c4859c9d392ad51f9d75bc85287cb9385b2f1c71))
+* draw on a canvas as qrky.to did, and let downloads scale with a function of your own ([3478665](https://github.com/Liquid-JS/qr-code-styling/commit/34786659a157b21c409dbab0c3e915b925190fdc))
+* image mask plugin ([e9cecc4](https://github.com/Liquid-JS/qr-code-styling/commit/e9cecc446d26f3fc9c32ab28fcf335b6ae3b7d9b))
+* let drawOnCanvas scale with a function of your own, e.g. in a worker ([129ed44](https://github.com/Liquid-JS/qr-code-styling/commit/129ed44c24e7d9acf1862ef4b371609c9b6b7560))
+* let drawOnCanvas scale with the browser unless given a resize function ([df3cc19](https://github.com/Liquid-JS/qr-code-styling/commit/df3cc1926b741e027536d9b2833271b027b71418))
+* plugin mask hook ([3eaf81e](https://github.com/Liquid-JS/qr-code-styling/commit/3eaf81e87bb87bd965e40df759c271352f61b5bd))
+
+### Bug Fixes
+
+* apply crossOrigin when loading an image in the browser ([a343bb6](https://github.com/Liquid-JS/qr-code-styling/commit/a343bb658cb50200dc6ce1ad12bdaf9799e9bfa4))
+* corners ([b23554f](https://github.com/Liquid-JS/qr-code-styling/commit/b23554f929b9bbf234b3ed638ed33fc631e29203))
+* deps ([cc6a912](https://github.com/Liquid-JS/qr-code-styling/commit/cc6a912d53086a8d6d073003fe209dd5bbcc8f39))
+* draw text outside Latin-1 in raster downloads, and keep the code's proportions ([bcdcb67](https://github.com/Liquid-JS/qr-code-styling/commit/bcdcb674c608ab9406e75b89fec7f886d0eb4c44))
+* drop internal tinysquare option ([caf8052](https://github.com/Liquid-JS/qr-code-styling/commit/caf805229dd30a098dab71c72f2ac618bc71dd3b))
+* export the image mask's FillRule and Square types ([142ed48](https://github.com/Liquid-JS/qr-code-styling/commit/142ed48617b7c0b7556a944a21637870a83ad9fc))
+* exports ([262ca91](https://github.com/Liquid-JS/qr-code-styling/commit/262ca913ada570d11cb6afdaaab80eae80317152))
+* fit the largest square for the image mask's code where smaller ones cover the same spot ([0973d19](https://github.com/Liquid-JS/qr-code-styling/commit/0973d19fc211d2e818046a3a707bc03be24be8f0))
+* keep an SVG logo's ids, classes and style rules to itself ([31e95c3](https://github.com/Liquid-JS/qr-code-styling/commit/31e95c3981fd0877cc3fcdb32c18d4bd822aa34a))
+* keep an SVG mask image's ids, classes and style rules to itself ([ead98db](https://github.com/Liquid-JS/qr-code-styling/commit/ead98dbd1d89c9d809d351de307baec709ac9510))
+* keep drawOnCanvas's edges and fine lines smooth when the browser scales ([28a8c90](https://github.com/Liquid-JS/qr-code-styling/commit/28a8c90f8d11a715413480594ff648b18f3b368f))
+* keep scaled-down codes' edges from turning grey next to transparency ([6e81b93](https://github.com/Liquid-JS/qr-code-styling/commit/6e81b933ca6e80f5885b02101050274e3c858bf0))
+* keep small drawOnCanvas codes' edges smooth ([cbc0a12](https://github.com/Liquid-JS/qr-code-styling/commit/cbc0a1241d381dd02751c3b0bfdf5d65ffe0b24f))
+* lazy-load image libs on node ([4f0e058](https://github.com/Liquid-JS/qr-code-styling/commit/4f0e05811c6b15bd4d38ddab6e1a8a7271d3595b))
+* partial options for groups that can be false ([007e337](https://github.com/Liquid-JS/qr-code-styling/commit/007e3373ea88bb52cf954c84325f0ed0388cbeb2))
+* place an image mask's SVG image by its viewBox ([1993574](https://github.com/Liquid-JS/qr-code-styling/commit/1993574204fd61889513d951584f9e1d366289ce))
+* transparent default fill colour in background mode ([9b9ca5a](https://github.com/Liquid-JS/qr-code-styling/commit/9b9ca5aaba8b300afe89d19774595f2ef389a129))
+
 ## [5.7.0-12](https://github.com/Liquid-JS/qr-code-styling/compare/v5.7.0-11...v5.7.0-12) (2026-12-17)
 
 ### Documentation
