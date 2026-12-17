@@ -123,6 +123,27 @@ export function resample(
     const rows = taps(height, sourceHeight, 1.0 / height, inverse, filterSize, curve)
     const values = new Float64Array(columns.stride * rows.stride)
 
+    // Colour weighted by alpha, so transparent pixels, stored as black, don't darken the edges next to them; an opaque
+    // image is read as it is.
+    let opaque = true
+    for (let i = 3; i < source.length; i += 4) {
+        if (source[i] != 255) {
+            opaque = false
+            break
+        }
+    }
+    let colour: Uint8ClampedArray | Float64Array = source
+    if (!opaque) {
+        colour = new Float64Array(source.length)
+        for (let i = 0; i < source.length; i += 4) {
+            const alpha = source[i + 3] / 255
+            colour[i] = source[i] * alpha
+            colour[i + 1] = source[i + 1] * alpha
+            colour[i + 2] = source[i + 2] * alpha
+            colour[i + 3] = source[i + 3]
+        }
+    }
+
     for (let y = 0; y < height; y++) {
         const y1b = rows.start[y]
         const yn = rows.count[y]
@@ -151,13 +172,19 @@ export function resample(
                 for (let k = 0; k < xn; k++) {
                     const value = values[i++] * total
                     const idxi = (y2 + x1b + k) * 4
-                    r += source[idxi] * value
-                    g += source[idxi + 1] * value
-                    b += source[idxi + 2] * value
-                    a += source[idxi + 3] * value
+                    r += colour[idxi] * value
+                    g += colour[idxi + 1] * value
+                    b += colour[idxi + 2] * value
+                    a += colour[idxi + 3] * value
                 }
             }
             const idx = (y * width + x) * 4
+            if (!opaque) {
+                const unweight = a > 0 ? 255 / a : 0
+                r *= unweight
+                g *= unweight
+                b *= unweight
+            }
             target[idx] = r
             target[idx + 1] = g
             target[idx + 2] = b

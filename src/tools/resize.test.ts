@@ -87,7 +87,7 @@ function original(sdata: Uint8ClampedArray, cwidth: number, cheight: number, wid
     return ddata
 }
 
-/** Pixels with hard edges, as a drawn code has, and some noise; the same for the same arguments */
+/** Opaque pixels with hard edges, as a drawn code has, and some noise; the same for the same arguments */
 function pixels(width: number, height: number, seed: number) {
     const data = new Uint8ClampedArray(width * height * 4)
     let state = seed
@@ -99,7 +99,7 @@ function pixels(width: number, height: number, seed: number) {
             data[i] = module ? 20 : 240 + random() * 15
             data[i + 1] = module ? 40 : random() * 255
             data[i + 2] = module ? 200 : 250
-            data[i + 3] = (x + y) % 11 == 0 ? random() * 255 : 255
+            data[i + 3] = 255
         }
     }
     return data
@@ -108,7 +108,7 @@ function pixels(width: number, height: number, seed: number) {
 @suite
 export class ResizeTest {
     @test
-    'Resample to the same bytes as before it was sped up'() {
+    'Resample an opaque image to the same bytes as before it was sped up'() {
         const sizes: Array<[number, number, number, number]> = [
             [480, 480, 239, 239],
             [482, 482, 239, 239],
@@ -131,6 +131,28 @@ export class ResizeTest {
                 const differing = target.findIndex((v, i) => v !== expected[i])
                 expect(differing, `${sw}×${sh} → ${w}×${h}`).to.equal(-1)
             }
+        }
+    }
+
+    @test
+    'Keep transparent pixels from darkening the edges next to them'() {
+        // White on the left, transparent (stored as black) on the right, as around a code with a light background
+        const width = 60
+        const height = 20
+        const source = new Uint8ClampedArray(width * height * 4)
+        for (let y = 0; y < height; y++) {
+            for (let x = 0; x < width / 2; x++)
+                source.set([255, 255, 255, 255], (y * width + x) * 4)
+        }
+        for (const [w, h] of [[23, 7], [30, 10], [13, 5]]) {
+            const target = new Uint8ClampedArray(w * h * 4)
+            resample(source, width, height, target, w, h)
+            const edge = new Array<string>()
+            for (let i = 0; i < target.length; i += 4) {
+                if (target[i + 3] > 0 && Math.min(target[i], target[i + 1], target[i + 2]) < 254)
+                    edge.push(target.slice(i, i + 4).join(','))
+            }
+            expect(edge, `${w}×${h}`).to.deep.equal([])
         }
     }
 }
