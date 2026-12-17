@@ -4,6 +4,8 @@ import type { GeneratorMask, Options, Plugin } from '../../utils/options.js'
 import { extendSVG } from '../utils.js'
 import { analyzeArea, AreaWindow, closeGrid, FillRule, pathToPolygons, Point, polygonBounds, rasterizePolygons, Square, squareFits } from './raster.js'
 
+export type { FillRule, Square } from './raster.js'
+
 export interface ImageMaskPluginOptions {
     /** Image drawn behind the QR code */
     image: string | Buffer | Blob
