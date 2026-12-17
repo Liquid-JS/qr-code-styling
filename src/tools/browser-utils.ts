@@ -15,8 +15,7 @@ export enum FileExtension {
  * Draw the code to fit within `width` × `height` pixels, keeping its proportions; it's drawn at least twice as large
  * and scaled down (Lanczos), so edges come out clean. `x` and `y` centre it in the area.
  */
-async function drawCode(qrCode: QRCodeStyling, width: number, height: number) {
-    const xml = await qrCode.serialize()
+async function drawCode(xml: string | undefined, width: number, height: number) {
     const match = xml?.match(/viewBox="([^"]+)"/i)
     if (!xml || !match) return
     const viewBox = match[1].split(/\s+/g).map(parseFloat)
@@ -77,7 +76,7 @@ export function drawToCanvas(
     canvas.width = width
     canvas.height = height
 
-    const canvasDrawingPromise = drawCode(qrCode, width - 2 * margin, height - 2 * margin).then((code) => {
+    const canvasDrawingPromise = qrCode.serialize().then(xml => drawCode(xml, width - 2 * margin, height - 2 * margin)).then((code) => {
         if (code) canvas.getContext('2d')?.putImageData(code.data, margin + code.x, margin + code.y)
     })
 
@@ -91,7 +90,7 @@ export function drawToCanvas(
  * This is the way to show a code on a page. Inserting the SVG (`append`) suits demos and debugging, but the SVG's
  * ids and style sheets then share the page with everything else on it, including other codes.
  *
- * Size the canvas in device pixels for a sharp image:
+ * `qrCode` is a code or its SVG, e.g. from `serialize()`. Size the canvas in device pixels for a sharp image:
  *
  * ```js
  * canvas.width = canvas.clientWidth * devicePixelRatio
@@ -99,8 +98,8 @@ export function drawToCanvas(
  * await browserUtils.drawOnCanvas(qrCode, canvas)
  * ```
  */
-export async function drawOnCanvas(qrCode: QRCodeStyling, canvas: HTMLCanvasElement | OffscreenCanvas): Promise<void> {
-    const code = await drawCode(qrCode, canvas.width, canvas.height)
+export async function drawOnCanvas(qrCode: QRCodeStyling | string | undefined, canvas: HTMLCanvasElement | OffscreenCanvas): Promise<void> {
+    const code = await drawCode(typeof qrCode == 'object' ? await qrCode.serialize() : qrCode, canvas.width, canvas.height)
     const ctx = canvas.getContext('2d')
     if (!code || !ctx) return
     ctx.clearRect(0, 0, canvas.width, canvas.height)

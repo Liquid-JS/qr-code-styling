@@ -103,7 +103,7 @@ Design a code in the [QRky generator](https://qrky.to/generator/link/) and copy 
 </html>
 ```
 
-`drawOnCanvas` draws the code larger and scales it down, the same way PNG, JPEG and WebP downloads are made, so edges come out clean. Call it again after `qrCode.update(...)`.
+`drawOnCanvas` draws the code larger and scales it down, the same way PNG, JPEG and WebP downloads are made, so edges come out clean. Call it again after `qrCode.update(...)`. It also takes the SVG from `qrCode.serialize()`, e.g. one you've already made.
 
 `qrCode.append(element)` inserts the SVG into the page instead, and updates it with the code. It suits demos and debugging: the SVG's ids and style sheets then share the page with everything else on it, including other codes.
 
