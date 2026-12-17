@@ -52,10 +52,9 @@ export const Kernels: { [P in KernelType]: Kernel } = {
 }
 
 function createCache(kernel: Kernel, cachePrecision: number, filterSize: number) {
-    const cache: { [key: number]: number } = {}
-    const max = filterSize * filterSize * cachePrecision
+    const cache = new Float64Array(filterSize * filterSize * cachePrecision)
     const iPrecision = 1.0 / cachePrecision
-    for (let cacheKey = 0; cacheKey < max; cacheKey++) {
+    for (let cacheKey = 0; cacheKey < cache.length; cacheKey++) {
         const value = kernel(filterSize, Math.sqrt(cacheKey * iPrecision))
         cache[cacheKey] = value < 0 ? 0 : value
     }
@@ -70,6 +69,111 @@ function baseLength(val: number | SVGAnimatedLength) {
     return val
 }
 
+/**
+ * Where an output row or column reads from: the first source index of each, how many it reads, and the kernel term of
+ * each read (`stride` per row or column).
+ */
+function taps(size: number, sourceSize: number, scale: number, inverse: number, filterSize: number, curve: number) {
+    const last = sourceSize - 1
+    const stride = 2 * filterSize + 2
+    const start = new Int32Array(size)
+    const count = new Int32Array(size)
+    const terms = new Float64Array(size * stride)
+    for (let o = 0; o < size; o++) {
+        const sourcePixel = (o + 0.5) * inverse
+        let begin = sourcePixel - filterSize
+        if (begin < 0) begin = 0
+        let end = sourcePixel + filterSize
+        if (end > last) end = last
+        const offset = o * scale - sourcePixel
+        let n = 0
+        for (let s = begin >> 0; s <= end; s++)
+            terms[o * stride + n++] = (s + offset) * (s + offset) * curve
+        start[o] = begin >> 0
+        count[o] = n
+    }
+    return { start, count, terms, stride }
+}
+
+/**
+ * Resample `source` (RGBA, `sourceWidth` × `sourceHeight`) into `target` (RGBA, `width` × `height`).
+ */
+export function resample(
+    source: Uint8ClampedArray,
+    sourceWidth: number,
+    sourceHeight: number,
+    target: Uint8ClampedArray,
+    width: number,
+    height: number,
+    kernel = Kernels[KernelType.Lanczos]
+): void {
+    const sX = width / sourceWidth
+    const sY = height / sourceHeight
+
+    let filterSize = 3
+    if (sX > 0.01 && sY > 0.01 && sX < 1 && sY < 1) {
+        if (sX <= 0.2 || sY <= 0.2) {
+            filterSize = 2
+        } else if (sX <= 0.05 || sY <= 0.05) {
+            filterSize = 1
+        } else {
+            filterSize = 3
+        }
+    }
+    // As the original: both directions are scaled by sX
+    const inverse = 1.0 / sX
+    const curve = Math.min(1, sX) * Math.min(1, sX)
+    const cachePrecision = CACHE_PRECISION
+    const cache = createCache(kernel, cachePrecision, filterSize)
+    const cacheSize = cache.length
+
+    const columns = taps(width, sourceWidth, 1.0 / width, inverse, filterSize, curve)
+    const rows = taps(height, sourceHeight, 1.0 / height, inverse, filterSize, curve)
+    const values = new Float64Array(columns.stride * rows.stride)
+
+    for (let y = 0; y < height; y++) {
+        const y1b = rows.start[y]
+        const yn = rows.count[y]
+        const yt = y * rows.stride
+        for (let x = 0; x < width; x++) {
+            const x1b = columns.start[x]
+            const xn = columns.count[x]
+            const xt = x * columns.stride
+            let i = 0
+            let total = 0
+            for (let j = 0; j < yn; j++) {
+                const distanceY = rows.terms[yt + j]
+                for (let k = 0; k < xn; k++) {
+                    const key = (columns.terms[xt + k] + distanceY) * cachePrecision >> 0
+                    total += values[i++] = key < cacheSize ? cache[key] : 0
+                }
+            }
+            total = 1.0 / total
+            i = 0
+            let a = 0
+            let r = 0
+            let g = 0
+            let b = 0
+            for (let j = 0; j < yn; j++) {
+                const y2 = (y1b + j) * sourceWidth
+                for (let k = 0; k < xn; k++) {
+                    const value = values[i++] * total
+                    const idxi = (y2 + x1b + k) * 4
+                    r += source[idxi] * value
+                    g += source[idxi + 1] * value
+                    b += source[idxi + 2] * value
+                    a += source[idxi + 3] * value
+                }
+            }
+            const idx = (y * width + x) * 4
+            target[idx] = r
+            target[idx + 1] = g
+            target[idx + 2] = b
+            target[idx + 3] = a
+        }
+    }
+}
+
 export function lanczosResize(canvas: HTMLCanvasElement | OffscreenCanvas, opt: {
     width: number
     height: number
@@ -81,95 +185,12 @@ export function lanczosResize(canvas: HTMLCanvasElement | OffscreenCanvas, opt: 
     const { width, height } = opt
 
     const src = ctx.getImageData(0, 0, cwidth, cheight)
-    let dst = ctx.createImageData(width, height)
+    const dst = ctx.createImageData(width, height)
 
     // No need to resize
-    if (src.data.length == dst.data.length) {
-        dst = src
-    } else {
-        const sdata = src.data
-        const ddata = dst.data
+    if (src.data.length == dst.data.length)
+        return src
 
-        const values = []
-        const sX = width / cwidth
-        const sY = height / cheight
-
-        let filterSize = 3
-        if (sX > 0.01 && sY > 0.01 && sX < 1 && sY < 1) {
-            if (sX <= 0.2 || sY <= 0.2) {
-                filterSize = 2
-            } else if (sX <= 0.05 || sY <= 0.05) {
-                filterSize = 1
-            } else {
-                filterSize = 3
-            }
-        }
-        const sw1 = cwidth - 1
-        const sh1 = cheight - 1
-        const isx = 1.0 / sX
-        const isy = 1.0 / sX
-        const cw = 1.0 / width
-        const ch = 1.0 / height
-        const csx = Math.min(1, sX) * Math.min(1, sX)
-        const csy = Math.min(1, sX) * Math.min(1, sX)
-        const cachePrecision = CACHE_PRECISION
-        // filterSize = filterSize || FILTER_SIZE
-        const cache = createCache(kernel, cachePrecision, filterSize)
-        let y = height
-
-        while (y--) {
-            const sourcePixelY = (y + 0.5) * isy
-            let y1b = sourcePixelY - filterSize
-            if (y1b < 0) y1b = 0
-            let y1e = sourcePixelY + filterSize
-            const y1et = y1e
-            if (y1e != y1et) y1e = y1et + 1
-            if (y1e > sh1) y1e = sh1
-            const cy = y * ch - sourcePixelY
-            const y3 = y * width
-            let x = width
-            while (x--) {
-                const sourcePixelX = (x + 0.5) * isx
-                let x1b = sourcePixelX - filterSize
-                if (x1b < 0) x1b = 0
-                let x1e = sourcePixelX + filterSize
-                const x1et = x1e
-                if (x1e != x1et) x1e = x1et + 1
-                if (x1e > sw1) x1e = sw1
-                const cx = x * cw - sourcePixelX
-                let i = 0
-                let total = 0
-                for (let y1 = y1b >> 0; y1 <= y1e; y1++) {
-                    const distanceY = (y1 + cy) * (y1 + cy) * csy
-                    for (let x1 = x1b >> 0; x1 <= x1e; x1++) {
-                        total += values[i++] = cache[((x1 + cx) * (x1 + cx) * csx + distanceY) * cachePrecision >> 0] || 0
-                    }
-                }
-                total = 1.0 / total
-                i = 0
-                let a = 0
-                let r = 0
-                let g = 0
-                let b = 0
-                for (let y1 = y1b >> 0; y1 <= y1e; y1++) {
-                    const y2 = y1 * cwidth
-                    for (let x1 = x1b >> 0; x1 <= x1e; x1++) {
-                        const value = values[i++] * total
-                        const idxi = ((y2 + x1) >> 0) * 4
-                        r += sdata[idxi] * value
-                        g += sdata[idxi + 1] * value
-                        b += sdata[idxi + 2] * value
-                        a += sdata[idxi + 3] * value
-                    }
-                }
-                const idx = ((x + y3) >> 0) * 4
-                ddata[idx] = r
-                ddata[idx + 1] = g
-                ddata[idx + 2] = b
-                ddata[idx + 3] = a
-            }
-        }
-    }
-
+    resample(src.data, cwidth, cheight, dst.data, width, height, kernel)
     return dst
 }
