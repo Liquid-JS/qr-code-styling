@@ -1,10 +1,10 @@
 import { browserImageTools } from '../../tools/browser-image-tools.js'
 import { inlineImage } from '../../utils/image.js'
 import type { GeneratorMask, Options, Plugin } from '../../utils/options.js'
+import { scopeImage } from '../../utils/scope-image.js'
 import { numToAttr, svgAttr } from '../../utils/svg.js'
 import { extendSVG } from '../utils.js'
 import { frameImage } from './frame.js'
-import { scopeImage } from './scope-image.js'
 import { analyzeArea, AreaWindow, closeGrid, FillRule, pathToPolygons, Point, polygonBounds, rasterizePolygons, Square, squareFits } from './raster.js'
 
 export type { FillRule, Square } from './raster.js'

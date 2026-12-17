@@ -253,8 +253,8 @@ export class ImageMaskPluginTest {
             imageTools,
             plugins: [new ImageMaskPlugin({ image: svgImage, path: 'M 0 0 H 10 V 10 H 0 Z' })]
         }).serialize())!
-        // The logo as it is
-        expect(svg).to.contain('<style>.cls-1 { fill: url(#g) }</style><linearGradient id="g"/><rect class="cls-1"')
+        // Each kept to itself
+        expect(svg).to.contain('<style>#image .cls-1-image { fill: url(#g-image) }</style><linearGradient id="g-image"/><rect class="cls-1-image"')
         // The mask image to itself
         expect(svg).to.contain('id="image-mask"')
         expect(svg).to.contain('<style>#image-mask .cls-1-image-mask { fill: url(#g-image-mask) }</style>'

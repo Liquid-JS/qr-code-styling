@@ -98,6 +98,12 @@ export function calculateImageSize({
 }
 
 /**
+ * Added to the ids and class names of an SVG logo (`options.image`), which is drawn inline, so they can't clash with
+ * the code's or another image's; the logo itself has the id `image` unless it has its own
+ */
+export const imageSuffix = '-image'
+
+/**
  * An element drawing the image (a data URL), as it is: SVG images are embedded inline, with their own attributes
  */
 export function inlineImage(document: Document, imageUrl: string): SVGElement {

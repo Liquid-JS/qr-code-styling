@@ -7,9 +7,10 @@ import { browserImageTools } from '../tools/browser-image-tools.js'
 import { DrawArgs } from '../types/helper.js'
 import { ColorElementValue, createColor } from '../utils/color.js'
 import { Gradient } from '../utils/gradient.js'
-import { calculateImageSize, createImageElement } from '../utils/image.js'
+import { calculateImageSize, createImageElement, imageSuffix } from '../utils/image.js'
 import { CornerDotType, CornerSquareType, GeneratorMask, ImageMode, Options, ShapeType } from '../utils/options.js'
 import { getRng } from '../utils/random.js'
+import { scopeImage } from '../utils/scope-image.js'
 import { mergeShapes, numToAttr } from '../utils/svg.js'
 
 const squareMask = [
@@ -728,7 +729,9 @@ export class QRSVG {
         const dh = height - margin * 2
 
         const imageUrl = await this.imageTools.toDataURL(options.image || '', options.imageOptions.crossOrigin)
-        this._element.appendChild(createImageElement(this.document, imageUrl, { x: dx, y: dy, width: dw, height: dh }))
+        const image = createImageElement(this.document, imageUrl, { x: dx, y: dy, width: dw, height: dh })
+        if (image.localName == 'svg') scopeImage(image, imageSuffix, 'image')
+        this._element.appendChild(image)
     }
 
     private createColor(cfg: {

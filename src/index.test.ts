@@ -17,7 +17,8 @@ export class IndexTest {
             'TypeNumber',
             'ErrorCorrectionLevel',
             'Mode',
-            'browserUtils'
+            'browserUtils',
+            'imageSuffix'
         ].forEach((moduleName) => expect(Object.keys(index)).to.contain(moduleName))
     }
 }
