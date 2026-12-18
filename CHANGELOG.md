@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [5.7.1](https://github.com/Liquid-JS/qr-code-styling/compare/v5.7.0...v5.7.1) (2026-12-18)
+
+### Bug Fixes
+
+* draw an SVG image given as a Buffer on Node as SVG ([1138f9b](https://github.com/Liquid-JS/qr-code-styling/commit/1138f9bc5e0d0568ece14f2e74aa6c51b81f9522))
+* keep an SVG image's text beyond ASCII, and one starting with a byte order mark ([eca2f82](https://github.com/Liquid-JS/qr-code-styling/commit/eca2f8223bca5299e29c6f170045584eb2c7a505))
+
 ## [5.7.0](https://github.com/Liquid-JS/qr-code-styling/compare/v5.6.1...v5.7.0) (2026-12-17)
 
 ### Build System
