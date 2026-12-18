@@ -20,6 +20,20 @@ export class NodeTest {
         expect(svg).to.contain('data:image/png;base64,')
     }
 
+    @test('An SVG image is drawn as SVG, with or without an XML declaration before it')
+    async svgImage() {
+        const plain = '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><circle cx="5" cy="5" r="5"/></svg>'
+        const declared = '\uFEFF<?xml version="1.0" encoding="UTF-8"?>\n<!-- A comment -->\n'
+            + '<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">\n'
+            + '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><circle cx="5" cy="5" r="5"/></svg>'
+        for (const image of [plain, declared]) {
+            const svg = await new QRCodeStyling({ data: 'https://example.com', image: Buffer.from(image) }).serialize()
+            // In the code itself, as the browser draws an SVG image, rather than linked as an image of no known type
+            expect(svg).to.contain('<circle')
+            expect(svg).not.to.contain('data:undefined')
+        }
+    }
+
     @test('An SVG image keeps text beyond ASCII as it is')
     async svgImageText() {
         const image = Buffer.from('<?xml version="1.0" encoding="UTF-8"?>\n'

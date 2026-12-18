@@ -25,13 +25,19 @@ let sharpModule: Promise<typeof import('sharp')> | undefined
 const missing = (name: string, cause: unknown) =>
     new Error(`Rendering images on the server needs ${name}: install it next to @liquid-js/qr-code-styling`, { cause })
 
+// Whether an image is SVG: past a byte order mark, an XML declaration, comments and a doctype, it starts with <svg.
+const svgStart = /^\uFEFF?\s*(?:<\?xml[^>]*\?>\s*)?(?:(?:<!--[\s\S]*?-->|<!DOCTYPE[^[>]*(?:\[[\s\S]*?\])?\s*>)\s*)*<svg[\s>/]/i
+const isSvg = (data: Buffer) => svgStart.test(data.subarray(0, 64 * 1024).toString('utf8'))
+
 const mimeOf = async (data: Buffer) => {
     fileTypeModule ??= import('file-type').catch((err: unknown) => {
         fileTypeModule = undefined
         throw missing('file-type', err)
     })
     const { fileTypeFromBuffer } = await fileTypeModule
-    return fileTypeFromBuffer(data).then((r) => r?.mime)
+    const mime = (await fileTypeFromBuffer(data))?.mime
+    // file-type tells SVG from its text only as XML, with an XML declaration, or not at all without one
+    return (!mime || mime == 'application/xml') && isSvg(data) ? 'image/svg+xml' : mime
 }
 
 const sizeOf = async (data: Buffer) => {
