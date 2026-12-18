@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [5.7.2](https://github.com/Liquid-JS/qr-code-styling/compare/v5.7.1...v5.7.2) (2026-12-18)
+
+### Bug Fixes
+
+* draw an image given as a Blob on Node ([59c515c](https://github.com/Liquid-JS/qr-code-styling/commit/59c515cde4066aac36efec672a33d6cd0c61d173))
+
 ## [5.7.1](https://github.com/Liquid-JS/qr-code-styling/compare/v5.7.0...v5.7.1) (2026-12-18)
 
 ### Bug Fixes
