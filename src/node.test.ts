@@ -34,6 +34,13 @@ export class NodeTest {
         }
     }
 
+    @test('An image given as a Blob embeds as one given as a Buffer')
+    async blobImage() {
+        const png = await readFile(new URL('./assets/facebook.png', import.meta.url))
+        const svg = await new QRCodeStyling({ data: 'https://example.com', image: new Blob([png]) }).serialize()
+        expect(svg).to.contain(`data:image/png;base64,${png.toString('base64')}`)
+    }
+
     @test('An SVG image keeps text beyond ASCII as it is')
     async svgImageText() {
         const image = Buffer.from('<?xml version="1.0" encoding="UTF-8"?>\n'

@@ -70,7 +70,7 @@ export class QRCodeStyling extends _QRCodeStyling {
                 imageCache.set(url, pr)
                 return pr
             } else {
-                const buff = Buffer.from(url as Buffer)
+                const buff = url instanceof Blob ? Buffer.from(await url.arrayBuffer()) : Buffer.from(url)
                 const mime = await mimeOf(buff)
                 return {
                     contentType: mime,
