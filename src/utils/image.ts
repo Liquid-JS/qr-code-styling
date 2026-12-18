@@ -118,7 +118,10 @@ export function inlineImage(document: Document, imageUrl: string): SVGElement {
 
         switch (encoding) {
             case 'base64':
-                data = typeof atob == 'function' ? atob(data) : Buffer.from(data, 'base64').toString('utf8')
+                // The bytes as UTF-8, as atob gives each byte as a character; a byte order mark is left out
+                data = new TextDecoder().decode(typeof atob == 'function'
+                    ? Uint8Array.from(atob(data), c => c.charCodeAt(0))
+                    : Buffer.from(data, 'base64'))
                 break
             default:
                 data = ''
