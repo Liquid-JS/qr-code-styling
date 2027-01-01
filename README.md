@@ -133,6 +133,41 @@ await browserUtils.download(qrCode, { extension: 'png' }, { width: 1200, height:
 
 <img align="right" src="https://raw.githubusercontent.com/Liquid-JS/qr-code-styling/master/src/assets/border.png" width="240" alt="A code with two borders, the outer one reading Scan the QR code" /> `qrCode.append(element)` inserts the SVG into the page instead, and updates it with the code. It suits demos and debugging: the SVG's ids and style sheets then share the page with everything else on it, including other codes.
 
+### Shapes and image modes
+
+Shape and mode options take string values, typed as template literals of their enums, e.g. `` `${DotType}` ``, so
+`type: 'rounded'` and `type: DotType.rounded` are the same. The enums are named exports of the main entry point.
+
+| Option                      | Type                                   | Values                                                                                                                                                                                                                                                                                                                                                                               | Default            |
+| --------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------ |
+| `dotsOptions.type`          | `` `${DotType}` ``                     | `'square'`, `'dot'`, `'random-dot'`, `'rounded'`, `'extra-rounded'`, `'vertical-line'`, `'horizontal-line'`, `'classy'`, `'classy-rounded'`, `'small-square'`, `'diamond'`, `'wave'`, `'heart'`, `'star'`, `'weave'`, `'pentagon'`, `'hexagon'`, `'octagon'`, `'circuit'`, `'zebra-horizontal'`, `'zebra-vertical'`, `'blocks-horizontal'`, `'blocks-vertical'`, `'blobs'`, `'soft'` | `'square'`         |
+| `cornersSquareOptions.type` | `` `${CornerSquareType \| DotType}` `` | `'square'`, `'dot'`, `'extra-rounded'`, `'classy'`, `'inpoint'`, `'outpoint'`, `'center-circle'`, or any dot type                                                                                                                                                                                                                                                                    | `dotsOptions.type` |
+| `cornersDotOptions.type`    | `` `${CornerDotType \| DotType}` ``    | `'square'`, `'dot'`, `'heart'`, `'extra-rounded'`, `'classy'`, `'inpoint'`, `'outpoint'`, `'star'`, `'pentagon'`, `'hexagon'`, `'octagon'`, `'diamond'`, or any dot type                                                                                                                                                                                                             | `dotsOptions.type` |
+| `imageOptions.mode`         | `` `${ImageMode}` ``                   | `'center'`: the image in the centre, with no dots behind it; `'overlay'`: the image over the centre's dots; `'background'`: the image behind the code, with the dots over it                                                                                                                                                                                                         | `'center'`         |
+
+A corner shape draws the corner's 7 × 7 ring or 3 × 3 centre as one shape, and a dot type draws it with dots of that
+shape; a name in both, e.g. `'dot'`, is the corner shape. An omitted corner dot type follows `dotsOptions.type`, not
+the corner square's; its colour follows the corner square's.
+
+`imageOptions.mode` replaced `hideBackgroundDots` in 4.0.0: `hideBackgroundDots: true`, the old default, is
+`mode: 'center'`, and `hideBackgroundDots: false` is `mode: 'overlay'`.
+
+```ts
+import { CornerSquareType, DotType, ImageMode, QRCodeStyling } from '@liquid-js/qr-code-styling'
+
+const qrCode = new QRCodeStyling({
+    data: 'https://www.example.com/',
+    image: 'https://www.example.com/logo.svg',
+    dotsOptions: { type: DotType.rounded },
+    cornersSquareOptions: { type: CornerSquareType.extraRounded },
+    cornersDotOptions: { type: 'dot' },
+    imageOptions: { mode: ImageMode.overlay, imageSize: 0.4 }
+})
+```
+
+The [customisation guide](https://qrky.to/docs/qr-styling/customisation/) and the
+[generator](https://qrky.to/generator/link/) show every shape.
+
 ### Plugins
 
 Plugins are default exports of their own entry points, passed as instances in the `plugins` option. Several plugins, or several instances of one, can be combined.

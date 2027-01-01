@@ -4,6 +4,11 @@ import { DrawArgs } from '../types/helper.js'
 import { ColorElementValue } from './color.js'
 import { Gradient, sanitizeGradient } from './gradient.js'
 
+/**
+ * Dot shapes, for `dotsOptions.type`; corners take them too
+ *
+ * Options take the string values, e.g. `type: 'rounded'`, or the members, e.g. `type: DotType.rounded`.
+ */
 export enum DotType {
     dot = 'dot',
     randomDot = 'random-dot',
@@ -32,6 +37,11 @@ export enum DotType {
     soft = 'soft'
 }
 
+/**
+ * Corner dot shapes, for `cornersDotOptions.type`: each draws the 3 × 3 centre of a corner as one shape
+ *
+ * Options take the string values, e.g. `type: 'dot'`, or the members, e.g. `type: CornerDotType.dot`.
+ */
 export enum CornerDotType {
     dot = 'dot',
     square = 'square',
@@ -47,6 +57,12 @@ export enum CornerDotType {
     diamond = 'diamond'
 }
 
+/**
+ * Corner square shapes, for `cornersSquareOptions.type`: each draws the 7 × 7 ring of a corner as one shape
+ *
+ * Options take the string values, e.g. `type: 'extra-rounded'`, or the members, e.g.
+ * `type: CornerSquareType.extraRounded`.
+ */
 export enum CornerSquareType {
     dot = 'dot',
     square = 'square',
@@ -62,13 +78,19 @@ export enum ShapeType {
     circle = 'circle'
 }
 
+/**
+ * Where `options.image` goes, for `imageOptions.mode`
+ *
+ * Replaces `hideBackgroundDots` (before 4.0.0): `hideBackgroundDots: true`, the old default, is `mode: 'center'`, and
+ * `hideBackgroundDots: false` is `mode: 'overlay'`.
+ */
 export enum ImageMode {
     /**
-     * Place image in the center of the code
+     * Place image in the center of the code, hiding the dots behind it (was `hideBackgroundDots: true`)
      */
     center = 'center',
     /**
-     * Place image over the center of the code
+     * Place image over the center of the code, over the dots (was `hideBackgroundDots: false`)
      */
     overlay = 'overlay',
     /**
@@ -194,7 +216,9 @@ export interface Options {
     }
     imageOptions: {
         /**
-         * Image mode
+         * Image mode: `'center'`, `'overlay'` or `'background'`, see {@link ImageMode}
+         *
+         * Replaces `hideBackgroundDots`: `true` is `'center'`, `false` is `'overlay'`.
          *
          * @default ImageMode.center
          */
@@ -247,7 +271,10 @@ export interface Options {
         /** Gradient of QR dots */
         gradient?: Gradient
         /**
-         * Style of QR dots
+         * Style of QR dots, a {@link DotType}: `'square'`, `'dot'`, `'random-dot'`, `'rounded'`, `'extra-rounded'`,
+         * `'vertical-line'`, `'horizontal-line'`, `'classy'`, `'classy-rounded'`, `'small-square'`, `'diamond'`,
+         * `'wave'`, `'heart'`, `'star'`, `'weave'`, `'pentagon'`, `'hexagon'`, `'octagon'`, `'circuit'`,
+         * `'zebra-horizontal'`, `'zebra-vertical'`, `'blocks-horizontal'`, `'blocks-vertical'`, `'blobs'` or `'soft'`
          *
          * @default DotType.square
          */
@@ -259,16 +286,29 @@ export interface Options {
         color?: string
         /** Gradient of Corners Square */
         gradient?: Gradient
-        /** Style of Corners Square */
+        /**
+         * Style of Corners Square
+         *
+         * A {@link CornerSquareType} draws the ring as one shape: `'square'`, `'dot'`, `'extra-rounded'`, `'classy'`,
+         * `'inpoint'`, `'outpoint'` or `'center-circle'`. A {@link DotType} draws it with dots of that shape; a name in
+         * both, e.g. `'dot'`, is the corner shape. Omitted, it uses `dotsOptions.type`.
+         */
         type?: `${CornerSquareType | DotType}`
     }
-    /** Corners Dot options, omitted values match squares */
+    /** Corners Dot options; an omitted color or gradient matches squares, an omitted type matches dots */
     cornersDotOptions?: {
         /** Color of Corners Dot */
         color?: string
         /** Gradient of Corners Dot */
         gradient?: Gradient
-        /** Style of Corners Dot */
+        /**
+         * Style of Corners Dot
+         *
+         * A {@link CornerDotType} draws the centre as one shape: `'square'`, `'dot'`, `'heart'`, `'extra-rounded'`,
+         * `'classy'`, `'inpoint'`, `'outpoint'`, `'star'`, `'pentagon'`, `'hexagon'`, `'octagon'` or `'diamond'`. A
+         * {@link DotType} draws it with dots of that shape; a name in both, e.g. `'dot'`, is the corner shape. Omitted,
+         * it uses `dotsOptions.type`, not the square's.
+         */
         type?: `${CornerDotType | DotType}`
     }
     /** QR background styling options, false to disable background */
