@@ -299,5 +299,10 @@ export class ImageMaskPluginTest {
         // No viewBox: its width and height, in any absolute unit, become one
         expect(await place('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100"/>', 'M 20 20 H 80 V 80 H 20 Z')).to.deep.equal(reference)
         expect(await place('<svg xmlns="http://www.w3.org/2000/svg" width="150pt" height="75pt"/>', 'M 20 20 H 80 V 80 H 20 Z')).to.deep.equal(reference)
+        // A long value that isn't a length takes the measured size at once, without backtracking over its digits
+        const start = performance.now()
+        const long = await place(`<svg xmlns="http://www.w3.org/2000/svg" width="${'1'.repeat(150000)}!" height="100"/>`, 'M 20 20 H 80 V 80 H 20 Z')
+        expect(performance.now() - start).to.be.below(2000)
+        expect(long.viewBox).to.equal('0 0 150 100')
     }
 }

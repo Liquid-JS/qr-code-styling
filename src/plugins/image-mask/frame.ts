@@ -5,7 +5,8 @@ const units: Record<string, number | undefined> = { '': 1, 'px': 1, 'pt': 4 / 3,
 
 /** An absolute, positive length in pixels; `undefined` for percentages, relative units or anything else */
 function length(value: string | null) {
-    const match = value?.trim().match(/^\+?(\d*\.?\d+(?:e[+-]?\d+)?)([a-z]*)$/i)
+    // Digits with an optional fraction, or a fraction alone: one way to match, so a long value fails in linear time
+    const match = value?.trim().match(/^\+?((?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)([a-z]*)$/i)
     const scale = match ? units[match[2].toLowerCase()] : undefined
     const result = match && scale ? parseFloat(match[1]) * scale : NaN
     return result > 0 ? result : undefined

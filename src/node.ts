@@ -26,7 +26,8 @@ const missing = (name: string, cause: unknown) =>
     new Error(`Rendering images on the server needs ${name}: install it next to @liquid-js/qr-code-styling`, { cause })
 
 // Whether an image is SVG: past a byte order mark, an XML declaration, comments and a doctype, it starts with <svg.
-const svgStart = /^\uFEFF?\s*(?:<\?xml[^>]*\?>\s*)?(?:(?:<!--[\s\S]*?-->|<!DOCTYPE[^[>]*(?:\[[\s\S]*?\])?\s*>)\s*)*<svg[\s>/]/i
+// Each part can match only one way (a comment ends at its first -->), so data that isn't SVG fails in linear time.
+const svgStart = /^\uFEFF?\s*(?:<\?xml[^>]*\?>\s*)?(?:(?:<!--(?:[^-]|-(?!->))*-->|<!DOCTYPE[^[>]*(?:\[[^\]]*\]\s*)?>)\s*)*<svg[\s>/]/i
 const isSvg = (data: Buffer) => svgStart.test(data.subarray(0, 64 * 1024).toString('utf8'))
 
 const mimeOf = async (data: Buffer) => {

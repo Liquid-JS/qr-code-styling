@@ -34,6 +34,17 @@ export class NodeTest {
         }
     }
 
+    @test('An image is told from SVG quickly, whatever comes before its first element')
+    async svgCheckTime() {
+        // Comments the check doesn't reach an <svg> after, here because of a stylesheet instruction: a check that let a
+        // comment run past its --> would try each way of grouping them, doubling the time with each one
+        const image = '<!---->'.repeat(30) + '<?xml-stylesheet href="a.css"?>'
+            + '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><circle cx="5" cy="5" r="5"/></svg>'
+        const start = performance.now()
+        await new QRCodeStyling({ data: 'https://example.com', image: Buffer.from(image) }).serialize()
+        expect(performance.now() - start).to.be.below(2000)
+    }
+
     @test('An image given as a Blob embeds as one given as a Buffer')
     async blobImage() {
         const png = await readFile(new URL('./assets/facebook.png', import.meta.url))
