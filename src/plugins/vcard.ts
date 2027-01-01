@@ -323,11 +323,33 @@ export default class VCardPlugin implements Plugin {
         const parsed = vcf.parse(card.getFormattedString())[0]
         extraProps.forEach(prop => parsed.addProperty(prop))
 
-        return parsed.toString('3.0')
+        const vcard = parsed.toString('3.0')
             .replace(/X-SOCIALPROFILE;CHARSET=UTF-8;/gi, 'X-SOCIALPROFILE;')
             .replace(/X-AB-LABEL/gi, 'X-ABLabel')
-            .replace(/X-SOCIALPROFILE;(TYPE=[^:]*?):/gi, (tx, m) => tx.replace(m, m.toLowerCase().replace('type=messenger', 'type=Messenger')))
+        return lowerCaseSocialParams(vcard)
             .replace(/;TYPE=OTHER[^;:]*?([;:])/ig, (_, m) => m)
+    }
+}
+
+/**
+ * Lower-case each X-SOCIALPROFILE property's parameters (keeping `TYPE=Messenger` capitalised), in one linear pass
+ *
+ * A regular expression for this could take time quadratic in the card's length; the single pass can't. Each property
+ * line ends with a colon before its value, so the scan only walks the card once.
+ */
+function lowerCaseSocialParams(vcard: string) {
+    const needle = 'x-socialprofile;type='
+    const lower = vcard.toLowerCase()
+    let out = ''
+    let i = 0
+    for (;;) {
+        const hit = lower.indexOf(needle, i)
+        const colon = hit < 0 ? -1 : vcard.indexOf(':', hit)
+        if (colon < 0) return out + vcard.slice(i)
+        const paramsStart = hit + needle.length - 'type='.length
+        const params = vcard.slice(paramsStart, colon)
+        out += vcard.slice(i, paramsStart) + params.toLowerCase().replace('type=messenger', 'type=Messenger')
+        i = colon
     }
 }
 

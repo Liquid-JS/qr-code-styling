@@ -66,6 +66,18 @@ for (const [name, Parser] of [['jsdom', DOMParser], ['xmldom', XmlDomParser]] as
             ].join(' '))
             expect(root.getAttribute('id')).to.equal('img')
         }
+
+        @test('Strips comments from a large style sheet quickly')
+        commentTime() {
+            // Many comment openings that never close: a global regex rescans from each, growing quadratically; the
+            // single pass doesn't
+            const start = performance.now()
+            scoped(`<svg xmlns="http://www.w3.org/2000/svg"><style>${'/**x'.repeat(80000)}</style><path class="cls-1"/></svg>`)
+            expect(performance.now() - start).to.be.below(2000)
+            // An unterminated comment is left as it is, so a real comment before a rule still scopes it
+            const ok = scoped('<svg xmlns="http://www.w3.org/2000/svg"><style>/* c */ .cls-1 { fill: red }</style><path class="cls-1"/></svg>')
+            expect((tag(ok, 'style')[0].textContent || '').trim()).to.equal('#img .cls-1-x { fill: red }')
+        }
     }
     void ScopeImageTest
 }

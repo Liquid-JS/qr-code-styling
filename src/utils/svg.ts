@@ -1,10 +1,13 @@
 import { RotateFigureArgs } from '../types/helper.js'
 
-const rx = /\.?0+$/
-
 export function numToAttr(value: number | string) {
     if (typeof value == 'string') return value
-    const str = value.toFixed(7).replace(rx, '')
+    const fixed = value.toFixed(7)
+    // Trim the trailing zeros, and a bare decimal point, that toFixed(7) adds, in one linear pass
+    let end = fixed.length
+    while (fixed.charCodeAt(end - 1) === 48 /* 0 */) end--
+    if (fixed.charCodeAt(end - 1) === 46 /* . */) end--
+    const str = fixed.slice(0, end)
     // Avoid negative zero for values rounded to 0
     return str == '-0' ? '0' : str
 }

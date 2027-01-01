@@ -3,6 +3,19 @@ const escapePattern = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\
 /** At-rules holding rules, whose selectors are scoped like top-level ones */
 const groupingRules = /^@(media|supports|layer|container|document|scope|starting-style)\b/i
 
+/** Remove CSS comments in one linear pass; an unterminated comment is left as it is, as a regex match would */
+function stripComments(css: string) {
+    let out = ''
+    let i = 0
+    for (;;) {
+        const open = css.indexOf('/*', i)
+        const close = open < 0 ? -1 : css.indexOf('*/', open + 2)
+        if (close < 0) return out + css.slice(i)
+        out += css.slice(i, open)
+        i = close + 2
+    }
+}
+
 /** Split a selector list on its top-level commas */
 function splitSelectors(prelude: string) {
     const parts = new Array<string>()
@@ -124,7 +137,7 @@ export function scopeImage(root: Element, suffix: string, fallbackId: string) {
 
         if (element.localName == 'style' && element.textContent) {
             const css = element.textContent
-            const next = withUrls(mapSelectors(css.replace(/\/\*[\s\S]*?\*\//g, ''), (prelude) => splitSelectors(prelude).map(scopeSelector).join(',')))
+            const next = withUrls(mapSelectors(stripComments(css), (prelude) => splitSelectors(prelude).map(scopeSelector).join(',')))
             if (next == css) continue
             // Keep a CDATA section, so the style sheet stays readable as HTML too
             const cdata = Array.from(element.childNodes).some((node) => node.nodeType == 4)
