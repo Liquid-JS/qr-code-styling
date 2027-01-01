@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [5.7.3](https://github.com/Liquid-JS/qr-code-styling/compare/v5.7.2...v5.7.3) (2027-01-01)
+
+### Documentation
+
+* list the shape and image mode values, and what replaced hideBackgroundDots ([83b25a0](https://github.com/Liquid-JS/qr-code-styling/commit/83b25a03a78ae95941dac35b88033b029cd7749b))
+
+### Bug Fixes
+
+* keep the remaining regular expressions linear ([e2ff802](https://github.com/Liquid-JS/qr-code-styling/commit/e2ff802a8fb8f07fce877dfa75f7b884f0f09cd5))
+* tell SVG images and lengths apart in linear time ([4d84db0](https://github.com/Liquid-JS/qr-code-styling/commit/4d84db06895fd09af65ba16bbb1404cb5648472f))
+
 ## [5.7.2](https://github.com/Liquid-JS/qr-code-styling/compare/v5.7.1...v5.7.2) (2026-12-18)
 
 ### Bug Fixes
